@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ & OOP — Course Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --paper: #fdfaf4;
+    --ink: #1a1208;
+    --ink-light: #4a3f2f;
+    --ink-muted: #8a7a65;
+    --accent: #c0392b;
+    --accent2: #2c6e8a;
+    --accent3: #6b4c9a;
+    --rule: #d4c9b0;
+    --code-bg: #1e1a14;
+    --code-text: #e8dfc8;
+    --highlight: #fff3cd;
+    --sidebar-w: 280px;
+    --content-max: 780px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, serif;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ─── SIDEBAR ─── */
+  #sidebar {
+    width: var(--sidebar-w);
+    background: var(--ink);
+    color: #e8dfc8;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+  }
+
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-thumb { background: #4a3f2f; border-radius: 2px; }
+
+  .sidebar-header {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid #3a2f20;
+  }
+
+  .sidebar-header .book-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #f0e8d0;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-header .book-sub {
+    font-size: 0.7rem;
+    color: #8a7a65;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .toc-label {
+    padding: 16px 24px 8px;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #6a5a45;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .toc-item {
+    display: block;
+    padding: 8px 24px;
+    font-size: 0.82rem;
+    color: #b0a08a;
+    text-decoration: none;
+    font-family: 'Lora', serif;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+
+  .toc-item:hover, .toc-item.active {
+    color: #f0e8d0;
+    border-left-color: var(--accent);
+    background: rgba(192,57,43,0.1);
+  }
+
+  .toc-item.module {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6a5a45;
+    font-family: 'JetBrains Mono', monospace;
+    padding-top: 14px;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .toc-item.module:hover { background: none; border-left-color: transparent; }
+
+  /* ─── TOGGLE BTN ─── */
+  #menu-toggle {
+    display: none;
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 200;
+    background: var(--ink);
+    color: #e8dfc8;
+    border: none;
+    width: 42px; height: 42px;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 0 0 80px;
+  }
+
+  .book-topbar {
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 48px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .topbar-title {
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  .topbar-progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .content-wrap {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 56px 48px 0;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    margin-bottom: 72px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+    animation: fadeIn 0.4s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* ─── HEADINGS ─── */
+  h1.book-main-title {
+    font-family: 'Fraunces', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  h2.chapter {
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    padding-top: 4px;
+  }
+
+  h3.topic {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--ink);
+    margin: 28px 0 10px;
+  }
+
+  h4.subtopic {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 22px 0 8px;
+    text-transform: none;
+  }
+
+  .module-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: #e8dfc8;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+  }
+
+  /* ─── BODY TEXT ─── */
+  p {
+    line-height: 1.8;
+    margin-bottom: 14px;
+    font-size: 0.97rem;
+    color: var(--ink);
+  }
+
+  ul, ol {
+    margin: 10px 0 16px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 6px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  ol { counter-reset: list; }
+  ol li::before {
+    content: counter(list) ".";
+    counter-increment: list;
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  /* ─── CODE ─── */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    padding: 24px 28px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 18px 0 22px;
+    border-left: 3px solid var(--accent);
+    position: relative;
+  }
+
+  pre .kw { color: #c678dd; }
+  pre .str { color: #98c379; }
+  pre .cmt { color: #5c6370; font-style: italic; }
+  pre .fn { color: #61afef; }
+  pre .num { color: #d19a66; }
+  pre .cls { color: #e5c07b; }
+  pre .pp { color: #e06c75; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: rgba(192,57,43,0.08);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .pre-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  /* ─── OUTPUT BOX ─── */
+  .output-box {
+    background: #f0f4f8;
+    border: 1px solid #c8d8e8;
+    border-left: 3px solid var(--accent2);
+    padding: 14px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #1a3a5a;
+    margin: -8px 0 22px;
+    border-radius: 0 0 6px 6px;
+    white-space: pre;
+  }
+
+  .output-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent2);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  /* ─── CONCEPT BOX ─── */
+  .concept-box {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent3);
+    background: #faf7fd;
+    padding: 18px 22px;
+    margin: 18px 0 22px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .concept-box .concept-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent3);
+    margin-bottom: 8px;
+  }
+
+  .note-box {
+    border: 1px solid #e8d8a0;
+    border-left: 4px solid #d4a017;
+    background: var(--highlight);
+    padding: 14px 20px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+  }
+
+  .imp-box {
+    border: 1px solid #fac8c8;
+    border-left: 4px solid var(--accent);
+    background: #fff5f5;
+    padding: 14px 20px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+  }
+
+  /* ─── DIAGRAM / ASCII ─── */
+  .diagram {
+    background: #fdfaf4;
+    border: 1px dashed var(--rule);
+    padding: 18px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    margin: 16px 0;
+    border-radius: 4px;
+    white-space: pre;
+    overflow-x: auto;
+    line-height: 1.7;
+  }
+
+  /* ─── TABLE ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 22px;
+    font-size: 0.88rem;
+  }
+
+  th {
+    background: var(--ink);
+    color: #e8dfc8;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 14px;
+    text-align: left;
+  }
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+
+  /* ─── COVER PAGE ─── */
+  .cover-page {
+    background: var(--ink);
+    color: #e8dfc8;
+    padding: 72px 48px;
+    margin-bottom: 0;
+    border-bottom: none;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .cover-page .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .cover-page h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1.1;
+    color: #f0e8d0;
+    margin-bottom: 16px;
+  }
+
+  .cover-page .subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #8a7a65;
+    margin-bottom: 36px;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 32px;
+  }
+
+  .cover-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #6a5a45;
+    line-height: 2;
+  }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 32px 0;
+  }
+
+  .section-anchor { scroll-margin-top: 80px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 800px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #menu-toggle { display: flex; }
+    #main { margin-left: 0; }
+    .book-topbar { padding: 12px 20px 12px 72px; }
+    .content-wrap { padding: 32px 24px 0; }
+    .cover-page { padding: 60px 24px; }
+    .cover-page h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="book-title">Object Oriented Programming with C++</div>
+    <div class="book-sub">Course Notes</div>
+  </div>
+
+  <div class="toc-label">Contents</div>
+
+  <a href="#cover" class="toc-item active">Cover</a>
+
+  <span class="toc-item module">Module 1</span>
+  <a href="#pop" class="toc-item">Procedure Oriented Programming</a>
+  <a href="#oop" class="toc-item">Object Oriented Programming</a>
+  <a href="#basic-concepts" class="toc-item">Basic Concepts of OOPs</a>
+  <a href="#cpp-intro" class="toc-item">Introduction to C++</a>
+  <a href="#hello-world" class="toc-item">Hello World Program</a>
+  <a href="#io-ops" class="toc-item">I/O Operations</a>
+  <a href="#control" class="toc-item">Control Structures</a>
+  <a href="#loops" class="toc-item">Loops</a>
+  <a href="#functions" class="toc-item">Functions in C++</a>
+
+  <span class="toc-item module">Module 2</span>
+  <a href="#class-objects" class="toc-item">Classes & Objects</a>
+  <a href="#member-functions" class="toc-item">Defining Member Functions</a>
+  <a href="#static-members" class="toc-item">Static Members</a>
+  <a href="#arrays-objects" class="toc-item">Arrays of Objects</a>
+  <a href="#friend-functions" class="toc-item">Friend Functions</a>
+  <a href="#constructors" class="toc-item">Constructors</a>
+  <a href="#destructors" class="toc-item">Destructors</a>
+  <a href="#pointers" class="toc-item">Pointers</a>
+
+  <span class="toc-item module">Module 3</span>
+  <a href="#inheritance" class="toc-item">Inheritance</a>
+  <a href="#single-inh" class="toc-item">Single Inheritance</a>
+  <a href="#multilevel-inh" class="toc-item">Multilevel Inheritance</a>
+  <a href="#multiple-inh" class="toc-item">Multiple Inheritance</a>
+  <a href="#hierarchical-inh" class="toc-item">Hierarchical Inheritance</a>
+  <a href="#hybrid-inh" class="toc-item">Hybrid Inheritance</a>
+  <a href="#virtual-base" class="toc-item">Virtual Base Class</a>
+  <a href="#constructors-derived" class="toc-item">Constructors in Derived Class</a>
+  <a href="#polymorphism" class="toc-item">Polymorphism</a>
+  <a href="#operator-overload" class="toc-item">Operator Overloading</a>
+
+  <span class="toc-item module">Module 4</span>
+  <a href="#virtual-functions" class="toc-item">Virtual Functions</a>
+  <a href="#pure-virtual" class="toc-item">Pure Virtual Functions</a>
+  <a href="#file-io" class="toc-item">File I/O</a>
+  <a href="#file-modes" class="toc-item">File Modes & Pointers</a>
+</nav>
+
+<!-- MENU TOGGLE -->
+<button id="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<!-- MAIN -->
+<main id="main">
+  <div class="book-topbar">
+    <span class="topbar-title">Object Oriented Programming with C++</span>
+    <span class="topbar-progress" id="progress-txt">Page 1 of 58</span>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- COVER -->
+    <div class="section cover-page section-anchor" id="cover">
+      <div class="eyebrow">Course Notes · C++ Programming</div>
+      <h1>Object Oriented<br>Programming<br>with C++</h1>
+      <div class="subtitle">Procedure Oriented to Object Oriented — A Complete Guide</div>
+      <div class="cover-divider"></div>
+      <div class="cover-meta">
+        Topics Covered: POP · OOP · Classes · Objects · Inheritance<br>
+        Polymorphism · Operator Overloading · File I/O<br>
+        Reference: Balagurusamy — Object Oriented Programming with C++<br>
+        Pages: 58 · Modules: 4
+      </div>
+    </div>
+
+    <!-- ──────────────── MODULE 1 ──────────────── -->
+
+    <div class="section section-anchor" id="pop">
+      <div class="module-badge">Module 1</div>
+      <h2 class="chapter">Procedure Oriented Programming</h2>
+      <div class="section-date">29-01-2025</div>
+
+      <p>High level programming language is broadly classified into two categories:</p>
+      <ol>
+        <li><strong>Procedure Oriented Programming (POP)</strong></li>
+        <li><strong>Object Oriented Programming (OOP)</strong></li>
+      </ol>
+
+      <h3 class="topic">What is POP?</h3>
+      <p>Procedure oriented programming follows a step-by-step approach to break down a task into a collection of variables and routines or subroutines through a sequence of instructions.</p>
+      <p>In procedure oriented approach, the problem is viewed as a sequence of things to be done such as reading, calculating and printing.</p>
+      <ul>
+        <li>Real world entities like people cannot be represented.</li>
+        <li>Examples: C, Pascal, COBOL, FORTRAN, BASIC etc.</li>
+      </ul>
+
+      <h4 class="subtopic">Typical Structure of POP</h4>
+      <div class="diagram">Main program
+  → Function 1 → Function 2 → Function 3
+  → Function 4 ← Function 5
+  → Function 6 → Function 7</div>
+
+      <h4 class="subtopic">Variables in POP</h4>
+      <ul>
+        <li><strong>Global variable:</strong> Declared globally; any part of the function can access it.</li>
+        <li><strong>Local variable:</strong> Declared inside a function; scope is limited within that function.</li>
+      </ul>
+
+      <div class="diagram">Global data
+  → Function 1 (Local data)
+  → Function 2 (Local data)
+  → Function 3 (Local data)</div>
+
+      <h4 class="subtopic">Disadvantages of POP</h4>
+      <ul>
+        <li><strong>Global data access:</strong> Any other function can access and modify data in the global variable.</li>
+        <li>It does not model real world problems very well.</li>
+        <li>No data hiding.</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>Key Point:</strong> In Procedure Oriented Programming more importance is given to the function and very little attention is given to the data.
+      </div>
+
+      <h4 class="subtopic">Characteristics of POP</h4>
+      <ul>
+        <li>Large programs are divided into smaller programs known as functions, and most of the functions share global variable data.</li>
+        <li>Data moves openly around the system from one function to another function.</li>
+        <li>Functions transform data to/from one form to another form.</li>
+        <li>It uses the <strong>top down approach</strong>.</li>
+      </ul>
+    </div>
+
+    <!-- OOP -->
+    <div class="section section-anchor" id="oop">
+      <h2 class="chapter">Object Oriented Programming</h2>
+
+      <p>OOP uses objects in programming. It aims to implement real world entities like people, place, organizations etc.</p>
+      <p>The main aim of OOP is to bind together data and functions that operate on them, so that no other part of the code can access this data except that function.</p>
+
+      <pre><code><span class="kw">class</span> <span class="cls">student</span>
+{
+    <span class="kw">int</span> rollno;
+    <span class="kw">int</span> marks;
+    <span class="kw">void</span> <span class="fn">fun</span>();
+}</code></pre>
+    </div>
+
+    <!-- BASIC CONCEPTS -->
+    <div class="section section-anchor" id="basic-concepts">
+      <h2 class="chapter">Basic Concepts of OOPs</h2>
+
+      <div class="concept-box">
+        <div class="concept-title">8 Core Concepts</div>
+        <ol>
+          <li>Objects</li>
+          <li>Classes</li>
+          <li>Encapsulation</li>
+          <li>Data Abstraction</li>
+          <li>Inheritance</li>
+          <li>Polymorphism</li>
+          <li>Dynamic Binding</li>
+          <li>Message Passing</li>
+        </ol>
+      </div>
+
+      <h3 class="topic">1) Objects</h3>
+      <p>Objects are the basic run time entities in an object oriented system. It's an instance of a class and an identifiable entity with some characteristics and behaviour.</p>
+      <p>They may represent a person, a place, a bank account, a table of data or any item that the program has to handle.</p>
+      <div class="imp-box">When a class is defined no memory is allocated, but when it is instantiated (object is created) memory is allocated.</div>
+
+      <div class="diagram">Object: Student
+┌─────────────────┐
+│ Data            │
+│   Name          │
+│   DOB           │
+│   Marks         │
+│ Functions       │
+│   Total()       │
+│   Avg()         │
+│   Display()     │
+└─────────────────┘</div>
+
+      <h3 class="topic">3) Encapsulation</h3>
+      <p>Encapsulation means wrapping up of data and functions into a single unit (class). This is the most striking feature of a class.</p>
+      <ul>
+        <li>Data is not accessible to the outside world.</li>
+        <li>Functions which are wrapped in the class can only access that data.</li>
+        <li>This insulation of the data from direct access by the program is called <strong>data hiding</strong> or <strong>information hiding</strong>.</li>
+      </ul>
+
+      <h3 class="topic">4) Data Abstraction</h3>
+      <p>Abstraction refers to the act of representing essential features without including the background details or explanations. The class encapsulates all the essential properties of the object that are to be created. The attributes are sometimes called <em>data members</em> because they hold information.</p>
+
+      <h3 class="topic">5) Inheritance</h3>
+
+      <div class="diagram">Bird (Super class / Parent class)
+├── Attributes: Feather, Lay eggs
+│
+├── Flying Bird                Not Flying Birds
+│   ├── Robin (Attributes)     ├── Penguin (Attributes)
+│   └── Sparrow (Attributes)   └── Kiwi (Attributes)</div>
+
+      <ul>
+        <li>Inheritance is the process by which objects of one class acquire or derive the properties of objects of another class.</li>
+        <li>The principle behind this sort of division is that each derived class shares common characteristics with the class from which it is derived.</li>
+        <li><strong>Reusability:</strong> We can add additional features to an existing class without modifying it. Inheritance provides the idea of reusability.</li>
+      </ul>
+
+      <h3 class="topic">6) Polymorphism</h3>
+      <p>Polymorphism is a Greek word which means the ability to take more than one form. An operation may exhibit different behaviour in different objects. The behaviour depends upon the data type used in the operation.</p>
+
+      <div class="diagram">Shape → Draw()
+  ├── Circle object  → Draw(circle)
+  ├── Box Object     → Draw(box)
+  └── Triangle Object → Draw(triangle)</div>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">math</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">add</span>(<span class="kw">int</span> a) {
+        cout &lt;&lt; <span class="str">"Addition: "</span> &lt;&lt; a+<span class="num">10</span> &lt;&lt; endl;
+    }
+    <span class="kw">void</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+        cout &lt;&lt; <span class="str">"Addition: "</span> &lt;&lt; a+b &lt;&lt; endl;
+    }
+    <span class="kw">void</span> <span class="fn">add</span>(<span class="kw">double</span> a, <span class="kw">double</span> b) {
+        cout &lt;&lt; <span class="str">"Addition: "</span> &lt;&lt; a+b &lt;&lt; endl;
+    }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cls">math</span> obj;
+    obj.<span class="fn">add</span>(<span class="num">5</span>);
+    obj.<span class="fn">add</span>(<span class="num">5</span>, <span class="num">60</span>);
+    obj.<span class="fn">add</span>(<span class="num">5.5</span>, <span class="num">2.3</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h3 class="topic">7) Dynamic Binding (Late Binding)</h3>
+      <ul>
+        <li>Binding refers to the linking of a procedure call (function call) to the code to be executed in response to the function call.</li>
+        <li>Dynamic binding means that the code associated with a given procedure call is not known until the time of call at run time.</li>
+        <li>It is associated with polymorphism and inheritance.</li>
+      </ul>
+
+      <h3 class="topic">8) Message Passing</h3>
+      <p>An object oriented program consists of a set of objects that communicate with each other. OOP involves 3 basic steps:</p>
+      <ol>
+        <li><strong>Creating classes</strong> — that defines objects and its behaviour.</li>
+        <li><strong>Creating Objects</strong> — from class definition.</li>
+        <li><strong>Establishing communication among objects.</strong></li>
+      </ol>
+
+      <div class="diagram">object → information
+employee.salary(name)  ← member function call
+                              ↑
+                           message to the object</div>
+
+      <p>A message for an object is a request for execution of a procedure (function) and therefore it will invoke a function in the receiving object that generates the desired result.</p>
+
+      <h4 class="subtopic">Benefits of OOPs</h4>
+      <ol>
+        <li><strong>Modularity</strong> – Breaks down code into manageable modules.</li>
+        <li><strong>Reusability</strong> – Allows code reuse through inheritance.</li>
+        <li><strong>Abstraction</strong> – Hides complex implementation details.</li>
+        <li><strong>Encapsulation</strong> – Protects data from external interference.</li>
+        <li><strong>Inheritance</strong> – Promotes code sharing and hierarchy.</li>
+        <li><strong>Polymorphism</strong> – Enables multiple forms of an object.</li>
+        <li><strong>Easier maintenance</strong> – Simplifies code modification & updates.</li>
+        <li><strong>Improved readability</strong> – Organizes code for better understanding.</li>
+        <li><strong>Faster development</strong> – Reduces development time through reuse.</li>
+        <li><strong>Better Error handling</strong> – Isolates error through encapsulation.</li>
+        <li><strong>Scalability</strong> – Supports growth and complexity through modular design.</li>
+      </ol>
+    </div>
+
+    <!-- C++ INTRO -->
+    <div class="section section-anchor" id="cpp-intro">
+      <h2 class="chapter">Introduction to C++</h2>
+      <p>Developed by <strong>Bjarne Stroustrup</strong> in the early 1980s.</p>
+
+      <h4 class="subtopic">Basic Structure of C++</h4>
+      <ol>
+        <li>Include header files</li>
+        <li>Class declaration</li>
+        <li>Member Function definition</li>
+        <li>Main function / program</li>
+      </ol>
+
+      <h4 class="subtopic">Control Structures</h4>
+      <div class="diagram">Control Statements
+├── Selection
+│   ├── if-else     (2 branches)
+│   └── switch      (multiple branches)
+├── Sequence        (Straight line)
+└── Loop
+    ├── do-while    (exit controlled)
+    ├── while       (entry controlled)
+    └── for         (entry controlled)</div>
+    </div>
+
+    <!-- HELLO WORLD -->
+    <div class="section section-anchor" id="hello-world">
+      <h2 class="chapter">Hello World Program</h2>
+
+      <div class="pre-label">Program</div>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>   <span class="cmt">// includes header file iostream</span>
+<span class="kw">using namespace</span> std;  <span class="cmt">// includes all classes, cout functions provided by C++ standard library</span>
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    cout &lt;&lt; <span class="str">"Hello world \n"</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Hello world</div>
+
+      <ul>
+        <li><code>#include&lt;iostream&gt;</code> — preprocessor directive which includes the iostream library used for input and output operations.</li>
+        <li><code>using namespace std;</code> — namespace contains all the classes, cout functions, objects provided by the C++ standard library. It helps in preventing naming conflicts by grouping related functionalities together.</li>
+        <li><code>int main()</code> — every C++ program must have a main function.</li>
+        <li>C++ statements end with a semicolon <code>;</code></li>
+        <li>The <code>int</code> return type means that the function returns an integer value. By default in C++ the return type is <code>int</code>.</li>
+        <li><code>cout &lt;&lt; "Hello world \n";</code> — this statement will print hello world to the output stream.</li>
+      </ul>
+
+      <h4 class="subtopic">Comments in C++</h4>
+      <ul>
+        <li>For single line comment: <code>// ...</code></li>
+        <li>For multi line comments: <code>/* ... */</code></li>
+      </ul>
+
+      <h4 class="subtopic">Program to Print a Name</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    cout &lt;&lt; <span class="str">"Anet Byju \n"</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Anet Byju</div>
+    </div>
+
+    <!-- I/O OPERATIONS -->
+    <div class="section section-anchor" id="io-ops">
+      <h2 class="chapter">I/O Operations</h2>
+
+      <h3 class="topic">Output Operator — cout</h3>
+      <p>The identifier <code>cout</code> is a predefined object that represents the standard output stream in C++. Here the standard output stream represents the screen.</p>
+      <p>The operator <code>&lt;&lt;</code> is known as the <strong>insertion</strong> or <strong>put to</strong> operator. It inserts or sends the content of the variable on its right to the object on its left.</p>
+
+      <div class="diagram">C++ → Variable → &lt;&lt; (Insertion operator) → cout (object) → Screen</div>
+
+      <h3 class="topic">Input Operator — cin</h3>
+      <p>The identifier <code>cin</code> is a predefined object in C++ that corresponds to the standard input stream. Here the input stream represents the keyboard.</p>
+      <p>The operator <code>&gt;&gt;</code> is known as the <strong>extraction</strong> or <strong>get from</strong> operator. It extracts or takes the value from the keyboard and assigns it to the variable on its right.</p>
+
+      <div class="diagram">Keyboard → [cin] → &gt;&gt; (Extraction operator) → variable</div>
+
+      <h4 class="subtopic">Program to Find Average of Two Numbers</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">float</span> number1, number2, sum, average;
+    cout &lt;&lt; <span class="str">"Enter two numbers"</span>;
+    cin &gt;&gt; number1;
+    cin &gt;&gt; number2;
+    sum = number1 + number2;
+    average = sum / <span class="num">2</span>;
+    cout &lt;&lt; <span class="str">"Sum = "</span> &lt;&lt; sum &lt;&lt; <span class="str">"\n"</span>;
+    cout &lt;&lt; <span class="str">"Average = "</span> &lt;&lt; average &lt;&lt; <span class="str">"\n"</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Enter two numbers 6 8
+Sum = 14
+Average = 7</div>
+
+      <h4 class="subtopic">Program to Find Area of a Circle</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="pp">#include&lt;cmath&gt;</span>         <span class="cmt">// For the value of π; M_PI gives the value of π</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">float</span> radius, area;
+    cout &lt;&lt; <span class="str">"Enter radius of circle"</span>;
+    cin &gt;&gt; radius;
+    area = M_PI * radius * radius;
+    cout &lt;&lt; <span class="str">"Area of circle = "</span> &lt;&lt; area &lt;&lt; <span class="str">"\n"</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Enter radius of circle 5
+Area of circle = 78.5398</div>
+
+      <div class="note-box">For defining π manually: <code>#define PI 3.14</code> — then use <code>PI</code> instead of <code>M_PI</code>.</div>
+    </div>
+
+    <!-- CONTROL STRUCTURES -->
+    <div class="section section-anchor" id="control">
+      <h2 class="chapter">Control Structures</h2>
+      <div class="section-date">12-2-25</div>
+
+      <p>Statements that control the flow of program in order to execute a piece of program using various control statements.</p>
+
+      <h3 class="topic">if / if-else Statement</h3>
+      <pre><code><span class="cmt">// if statement</span>
+<span class="kw">if</span> (test condition)
+{
+    ...
+}
+
+<span class="cmt">// if-else statement</span>
+<span class="kw">if</span> (test condition)
+{
+    ...
+}
+<span class="kw">else</span>
+{
+    ...
+}</code></pre>
+
+      <h4 class="subtopic">Program to Check Odd or Even</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n, r;
+    cout &lt;&lt; <span class="str">"Enter a number"</span>;
+    cin &gt;&gt; n;
+    r = n % <span class="num">2</span>;
+    <span class="kw">if</span> (r == <span class="num">0</span>)
+    {
+        cout &lt;&lt; <span class="str">"Number is even"</span> &lt;&lt; endl;
+    }
+    <span class="kw">else</span>
+    {
+        cout &lt;&lt; <span class="str">"Number is odd"</span> &lt;&lt; endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h3 class="topic">Switch Statement</h3>
+      <pre><code><span class="kw">switch</span>(expression)
+{
+    <span class="kw">case</span> <span class="num">1</span>: {
+                action;
+            } <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">2</span>: {
+                action;
+            } <span class="kw">break</span>;
+    <span class="kw">default</span>: {
+             } <span class="kw">break</span>;
+}</code></pre>
+
+      <h4 class="subtopic">Program — Simple Calculator using Switch</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">char</span> ch;
+    <span class="kw">int</span> a, b;
+    cout &lt;&lt; <span class="str">"Enter two numbers"</span>;
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; <span class="str">"Enter your choice of operation"</span>;
+    cin &gt;&gt; ch;
+
+    <span class="kw">switch</span>(ch)
+    {
+        <span class="kw">case</span> <span class="str">'+'</span>: { cout &lt;&lt; <span class="str">"Sum = "</span> &lt;&lt; a+b &lt;&lt; endl; <span class="kw">break</span>; }
+        <span class="kw">case</span> <span class="str">'-'</span>: { cout &lt;&lt; <span class="str">"Difference = "</span> &lt;&lt; a-b &lt;&lt; endl; <span class="kw">break</span>; }
+        <span class="kw">case</span> <span class="str">'*'</span>: { cout &lt;&lt; <span class="str">"Product = "</span> &lt;&lt; a*b &lt;&lt; endl; <span class="kw">break</span>; }
+        <span class="kw">case</span> <span class="str">'/'</span>: {
+            <span class="kw">if</span>(b == <span class="num">0</span>)
+                cout &lt;&lt; <span class="str">"Division not possible"</span> &lt;&lt; endl;
+            <span class="kw">else</span>
+                cout &lt;&lt; <span class="str">"Quotient = "</span> &lt;&lt; a/b &lt;&lt; endl;
+            <span class="kw">break</span>;
+        }
+        <span class="kw">default</span>: { cout &lt;&lt; <span class="str">"Invalid Operator"</span> &lt;&lt; endl; }
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+    </div>
+
+    <!-- LOOPS -->
+    <div class="section section-anchor" id="loops">
+      <h2 class="chapter">Loops</h2>
+
+      <h3 class="topic">do-while Loop (Exit Controlled)</h3>
+      <p>After the loop execution the condition is checked.</p>
+      <pre><code><span class="kw">do</span> {
+    ...
+} <span class="kw">while</span>(test condition);</code></pre>
+
+      <h4 class="subtopic">Program — Print Numbers 1 to 50</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n = <span class="num">1</span>;
+    <span class="kw">do</span>
+    {
+        cout &lt;&lt; n &lt;&lt; endl;
+        n = n + <span class="num">1</span>;
+    } <span class="kw">while</span>(n &lt;= <span class="num">50</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h3 class="topic">while Loop (Entry Controlled)</h3>
+      <p>The condition is checked before the execution of the loop body.</p>
+      <pre><code><span class="kw">while</span>(test condition)
+{
+    ...
+}</code></pre>
+
+      <h4 class="subtopic">Program — Print 50 to 1</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n = <span class="num">50</span>;
+    <span class="kw">while</span>(n &gt; <span class="num">0</span>)
+    {
+        cout &lt;&lt; n &lt;&lt; endl;
+        n = n - <span class="num">1</span>;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h3 class="topic">for Loop</h3>
+      <pre><code><span class="kw">for</span>(initial value; test condition; increment/decrement)
+{
+    ...
+}</code></pre>
+
+      <h4 class="subtopic">Program — Print Even Numbers from 1 to 100</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> i;
+    <span class="kw">for</span>(i = <span class="num">2</span>; i &lt;= <span class="num">100</span>; i = i + <span class="num">2</span>)
+    {
+        cout &lt;&lt; i &lt;&lt; endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h4 class="subtopic">Program — Sum of Digits using while</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n, r, s = <span class="num">0</span>;
+    cout &lt;&lt; <span class="str">"Enter a number"</span>;
+    cin &gt;&gt; n;
+    <span class="kw">while</span>(n &gt; <span class="num">0</span>)
+    {
+        r = n % <span class="num">10</span>;
+        s = s + r;
+        n = n / <span class="num">10</span>;
+    }
+    cout &lt;&lt; <span class="str">"Sum of digits = "</span> &lt;&lt; s &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+    </div>
+
+    <!-- FUNCTIONS -->
+    <div class="section section-anchor" id="functions">
+      <h2 class="chapter">Functions in C++</h2>
+
+      <h3 class="topic">Function Prototype</h3>
+      <pre><code><span class="cmt">// Syntax</span>
+return_type function_name(argument-list);
+
+<span class="cmt">// Examples</span>
+<span class="kw">float</span> <span class="fn">volume</span>(<span class="kw">int</span> x, <span class="kw">int</span> y, <span class="kw">float</span> z);   <span class="cmt">// with argument names</span>
+<span class="kw">float</span> <span class="fn">volume</span>(<span class="kw">int</span>, <span class="kw">int</span>, <span class="kw">float</span>);          <span class="cmt">// argument names optional</span></code></pre>
+
+      <h3 class="topic">Function Definition and Call</h3>
+      <pre><code><span class="cmt">// Define a function (argument name is mandatory here)</span>
+<span class="kw">float</span> <span class="fn">volume</span>(<span class="kw">int</span> a, <span class="kw">float</span> b, <span class="kw">float</span> c)
+{
+    <span class="kw">float</span> v = a * b * c;
+    <span class="kw">return</span> v;
+}
+
+<span class="cmt">// Function call</span>
+cube = <span class="fn">volume</span>(b, w, h);</code></pre>
+
+      <h3 class="topic">Reference Variable</h3>
+      <p>A reference variable in C++ is another name for an existing variable. It doesn't create a new variable, but it refers to the same memory location as the original variable.</p>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> x = <span class="num">10</span>;
+    <span class="kw">int</span> &amp;y = x;   <span class="cmt">// y is a reference variable; y refers to x</span>
+    cout &lt;&lt; <span class="str">"X: "</span> &lt;&lt; x &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Y: "</span> &lt;&lt; y &lt;&lt; endl;
+    y = <span class="num">20</span>;       <span class="cmt">// changing Y also changes X</span>
+    cout &lt;&lt; <span class="str">"X after modifying Y: "</span> &lt;&lt; x &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">X: 10
+Y: 10
+X after modifying Y: 20</div>
+
+      <h3 class="topic">Call by Reference</h3>
+      <p>A method of passing arguments to a function using reference variables. This allows the function to modify the original values of the arguments.</p>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">void</span> <span class="fn">swap</span>(<span class="kw">int</span> &amp;a, <span class="kw">int</span> &amp;b)    <span class="cmt">// function to swap two numbers</span>
+{
+    <span class="kw">int</span> temp = a;
+    a = b;
+    b = temp;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> x = <span class="num">5</span>, y = <span class="num">10</span>;
+    cout &lt;&lt; <span class="str">"Before swap: x="</span> &lt;&lt; x &lt;&lt; <span class="str">" y="</span> &lt;&lt; y;
+    <span class="fn">swap</span>(x, y);    <span class="cmt">// call by reference</span>
+    cout &lt;&lt; <span class="str">"After swap: x="</span> &lt;&lt; x &lt;&lt; <span class="str">" y="</span> &lt;&lt; y;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h3 class="topic">Inline Function</h3>
+      <p>To eliminate the cost of function call and tasks such as jumping to the function, saving registers, pushing arguments into the stack and returning to the calling function, C++ proposes a new feature called <strong>inline function</strong>.</p>
+      <p>An inline function is a function that is expanded in line when it is invoked — the compiler replaces the function call with the corresponding function code.</p>
+      <pre><code><span class="cmt">// Syntax</span>
+<span class="kw">inline</span> return_type function_name(arguments)
+{
+    function body
+}
+
+<span class="cmt">// Example</span>
+<span class="kw">inline</span> <span class="kw">double</span> <span class="fn">cube</span>(<span class="kw">double</span> a)
+{
+    <span class="kw">return</span> (a * a * a);
+}
+c = <span class="fn">cube</span>(<span class="num">3.0</span>);
+c = <span class="fn">cube</span>(<span class="num">2.5</span> + <span class="num">1.5</span>);</code></pre>
+
+      <h3 class="topic">Default Arguments</h3>
+      <p>C++ allows us to call a function without specifying all its arguments. In such cases the function assigns a default value to the parameter which does not have a matching argument in the function call. Default values are specified when the function is declared.</p>
+      <pre><code><span class="cmt">// function declaration with default argument</span>
+<span class="kw">float</span> <span class="fn">amount</span>(<span class="kw">float</span> principal, <span class="kw">int</span> period, <span class="kw">float</span> rate = <span class="num">0.15</span>);
+
+<span class="cmt">// function calls</span>
+value = <span class="fn">amount</span>(<span class="num">5000</span>, <span class="num">7</span>);           <span class="cmt">// one argument missing — uses default</span>
+value = <span class="fn">amount</span>(<span class="num">5000</span>, <span class="num">5</span>, <span class="num">0.12</span>);     <span class="cmt">// no argument missing</span></code></pre>
+    </div>
+
+    <!-- ──────────────── MODULE 2 ──────────────── -->
+
+    <div class="section section-anchor" id="class-objects">
+      <div class="module-badge">Module 2</div>
+      <h2 class="chapter">Classes & Objects</h2>
+      <div class="section-date">31-01-2025</div>
+
+      <p>A class in C++ is a user defined data type that serves as a blueprint or template for creating objects. It encapsulates data members (variables) and member functions (methods) that operate on the data.</p>
+
+      <ul>
+        <li><code>class</code> keyword — used to define a class.</li>
+        <li><strong>class name</strong> — a unique identifier for the class.</li>
+        <li><strong>Access specifier:</strong>
+          <ul>
+            <li><code>public</code> — members are accessible from outside the class.</li>
+            <li><code>private</code> — members are accessible only within the class.</li>
+          </ul>
+        </li>
+        <li>By default all class members are <strong>private</strong>.</li>
+        <li><strong>Data members</strong> — variables that store data.</li>
+        <li><strong>Member functions</strong> — functions that operate on the data.</li>
+      </ul>
+
+      <h3 class="topic">An Example with Class</h3>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">person</span>
+{
+    <span class="kw">char</span> name[<span class="num">30</span>];   <span class="cmt">// data members (variables)</span>
+    <span class="kw">int</span> age;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">getdata</span>(<span class="kw">void</span>);   <span class="cmt">// member functions (methods)</span>
+    <span class="kw">void</span> <span class="fn">display</span>(<span class="kw">void</span>);
+};  <span class="cmt">// :: is the scope resolution operator</span>
+
+<span class="kw">void</span> person::<span class="fn">getdata</span>(<span class="kw">void</span>)
+{
+    cout &lt;&lt; <span class="str">"Enter name"</span>;
+    cin &gt;&gt; name;
+    cout &lt;&lt; <span class="str">"Enter age"</span>;
+    cin &gt;&gt; age;
+}
+
+<span class="kw">void</span> person::<span class="fn">display</span>(<span class="kw">void</span>)
+{
+    cout &lt;&lt; <span class="str">"\n Name:"</span> &lt;&lt; name;
+    cout &lt;&lt; <span class="str">"\n Age:"</span> &lt;&lt; age;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">person</span> p;
+    p.<span class="fn">getdata</span>();
+    p.<span class="fn">display</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Enter name Albin
+Enter Age 23
+Name: Albin
+Age: 23</div>
+
+      <h4 class="subtopic">Creating Objects</h4>
+      <p>Once a class has been declared we can create variables of that type by using the class name. In C++ class variables are known as <strong>objects</strong>.</p>
+      <pre><code><span class="cls">Item</span> x;   <span class="cmt">// x is an object of class Item</span></code></pre>
+
+      <div class="note-box">The private data of a class can be accessed only through the member functions of that class.</div>
+    </div>
+
+    <!-- MEMBER FUNCTIONS -->
+    <div class="section section-anchor" id="member-functions">
+      <h2 class="chapter">Defining Member Functions</h2>
+
+      <h3 class="topic">1. Outside the Class Definition</h3>
+      <p>Member functions that are declared inside a class have to be defined separately outside the class.</p>
+      <pre><code><span class="cmt">// Syntax</span>
+return_type class_name::function_name(arguments)
+{
+    function body
+};
+
+<span class="cmt">// Example</span>
+<span class="kw">void</span> item::<span class="fn">getdata</span>(<span class="kw">int</span> a, <span class="kw">float</span> b)
+{
+    number = a;
+    cost = b;
+}
+
+<span class="kw">void</span> item::<span class="fn">putdata</span>(<span class="kw">void</span>)
+{
+    cout &lt;&lt; <span class="str">"number = "</span> &lt;&lt; number &lt;&lt; endl;
+    cout &lt;&lt; <span class="str">"Cost = "</span> &lt;&lt; cost &lt;&lt; endl;
+}</code></pre>
+
+      <h3 class="topic">2. Inside the Class Definition</h3>
+      <p>Replace the function declaration in the class by the actual function definition.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">item</span>
+{
+    <span class="kw">int</span> number;
+    <span class="kw">float</span> cost;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">getdata</span>(<span class="kw">int</span> a, <span class="kw">float</span> b);
+    <span class="kw">void</span> <span class="fn">putdata</span>(<span class="kw">void</span>)
+    {
+        cout &lt;&lt; <span class="str">"Number = "</span> &lt;&lt; number &lt;&lt; endl;
+        cout &lt;&lt; <span class="str">"Cost = "</span> &lt;&lt; cost &lt;&lt; endl;
+    }
+};</code></pre>
+
+      <h3 class="topic">Private Member Functions</h3>
+      <pre><code><span class="kw">class</span> <span class="cls">sample</span>
+{
+    <span class="kw">int</span> m;
+    <span class="kw">void</span> <span class="fn">read</span>(<span class="kw">void</span>);       <span class="cmt">// private member function</span>
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">update</span>(<span class="kw">void</span>);
+    <span class="kw">void</span> <span class="fn">write</span>(<span class="kw">void</span>);
+};
+
+sample s1;
+s1.<span class="fn">read</span>();    <span class="cmt">// Invalid — read() is private</span>
+
+<span class="kw">void</span> sample::<span class="fn">update</span>(<span class="kw">void</span>)
+{
+    <span class="fn">read</span>();    <span class="cmt">// Valid — private members accessible by public functions</span>
+}</code></pre>
+
+      <h3 class="topic">Memory Allocation for Objects</h3>
+      <div class="diagram">Member functions (common for all objects)
+┌─────────────────────────────────────────┐
+│  member function 1  │  member function 2 │
+└─────────────────────────────────────────┘
+  ↑ memory created when function is defined
+
+Object 1          Object 2          Object 3
+┌──────────┐      ┌──────────┐      ┌──────────┐
+│ var1 [ ] │      │ var1 [ ] │      │ var1 [ ] │
+│ var2 [ ] │      │ var2 [ ] │      │ var2 [ ] │
+└──────────┘      └──────────┘      └──────────┘
+↑ memory created when objects are created</div>
+
+      <p>Function memory is <strong>common for all objects</strong> and is created when the function is defined. Memory for data members is <strong>separate for each object</strong> and is created when the object is created.</p>
+    </div>
+
+    <!-- STATIC MEMBERS -->
+    <div class="section section-anchor" id="static-members">
+      <h2 class="chapter">Static Members</h2>
+
+      <h3 class="topic">Static Data Member</h3>
+      <p>A static member variable in C++ has certain special characteristics:</p>
+      <ol>
+        <li>It is initialized to zero when the first object of its class is created. No other initialization is permitted.</li>
+        <li>Only one copy of that member is created for the entire class and is shared by all the objects of that class, no matter how many objects are created.</li>
+        <li>It is visible only within the class, but its lifetime is the entire program.</li>
+      </ol>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">item</span>
+{
+    <span class="kw">static int</span> count;
+    <span class="kw">int</span> number;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">getdata</span>(<span class="kw">int</span> a)
+    {
+        number = a;
+        count++;
+    }
+    <span class="kw">void</span> <span class="fn">getcount</span>(<span class="kw">void</span>)
+    {
+        cout &lt;&lt; <span class="str">"count: "</span> &lt;&lt; count &lt;&lt; endl;
+    }
+};
+
+<span class="kw">int</span> item::count = <span class="num">0</span>;   <span class="cmt">// define static member and allocate memory</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">item</span> a, b, c;
+    a.<span class="fn">getcount</span>();
+    b.<span class="fn">getcount</span>();
+    c.<span class="fn">getcount</span>();
+    a.<span class="fn">getdata</span>(<span class="num">100</span>);
+    b.<span class="fn">getdata</span>(<span class="num">200</span>);
+    c.<span class="fn">getdata</span>(<span class="num">300</span>);
+    cout &lt;&lt; <span class="str">"After reading data\n"</span>;
+    a.<span class="fn">getcount</span>();
+    b.<span class="fn">getcount</span>();
+    c.<span class="fn">getcount</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Count: 0
+Count: 0
+Count: 0
+After reading data
+Count: 3
+Count: 3
+Count: 3</div>
+
+      <h3 class="topic">Static Member Function</h3>
+      <p>Properties of static member functions:</p>
+      <ul>
+        <li>A static member function can have access to only other static members declared in the same class.</li>
+        <li>A static member function can be called using the class name: <code>class_name::function_name;</code></li>
+      </ul>
+
+      <pre><code><span class="kw">class</span> <span class="cls">test</span>
+{
+    <span class="kw">int</span> code;
+    <span class="kw">static int</span> count;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">setcode</span>(<span class="kw">void</span>)
+    {
+        code = ++count;
+    }
+    <span class="kw">void</span> <span class="fn">showcode</span>(<span class="kw">void</span>)
+    {
+        cout &lt;&lt; <span class="str">"Object number: "</span> &lt;&lt; code &lt;&lt; <span class="str">"\n"</span>;
+    }
+    <span class="kw">static void</span> <span class="fn">showcount</span>(<span class="kw">void</span>)   <span class="cmt">// static member function</span>
+    {
+        cout &lt;&lt; <span class="str">"Count: "</span> &lt;&lt; count &lt;&lt; endl;
+    }
+};
+
+<span class="kw">int</span> test::count;   <span class="cmt">// static variable definition</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">test</span> t1, t2;
+    t1.<span class="fn">setcode</span>();
+    t2.<span class="fn">setcode</span>();
+    test::<span class="fn">showcount</span>();   <span class="cmt">// static member function call</span>
+    <span class="cls">test</span> t3;
+    t3.<span class="fn">setcode</span>();
+    test::<span class="fn">showcount</span>();
+    t1.<span class="fn">showcode</span>();
+    t2.<span class="fn">showcode</span>();
+    t3.<span class="fn">showcode</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+    </div>
+
+    <!-- ARRAYS OF OBJECTS -->
+    <div class="section section-anchor" id="arrays-objects">
+      <h2 class="chapter">Arrays of Objects</h2>
+      <p>In C++ we can have arrays of variables that are of the type class. Such variables are called <strong>array of objects</strong>.</p>
+
+      <pre><code><span class="kw">class</span> <span class="cls">employee</span>
+{
+    <span class="kw">char</span> name[<span class="num">30</span>];
+    <span class="kw">float</span> age;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">getdata</span>(<span class="kw">void</span>);
+    <span class="kw">void</span> <span class="fn">putdata</span>(<span class="kw">void</span>);
+};
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">employee</span> manager[<span class="num">3</span>];   <span class="cmt">// array of 3 employee objects</span>
+    <span class="cls">employee</span> worker[<span class="num">75</span>];
+}</code></pre>
+
+      <h4 class="subtopic">Object as Function Argument</h4>
+      <p>In C++ an object can be used as a function argument in two ways:</p>
+      <ol>
+        <li><strong>Pass by value</strong> — A copy of the entire object is passed to the function.</li>
+        <li><strong>Pass by reference</strong> — Address of the object is transferred to the function.</li>
+      </ol>
+    </div>
+
+    <!-- FRIEND FUNCTIONS -->
+    <div class="section section-anchor" id="friend-functions">
+      <h2 class="chapter">Friend Functions</h2>
+      <div class="section-date">25-3-25</div>
+
+      <pre><code><span class="kw">class</span> <span class="cls">ABC</span>
+{
+    ----
+<span class="kw">public</span>:
+    ----
+    <span class="kw">friend void</span> <span class="fn">xyz</span>(<span class="kw">void</span>);   <span class="cmt">// friend function declaration</span>
+};                              <span class="cmt">// defined outside the class</span></code></pre>
+
+      <p>Private data members cannot be accessed from outside the class. C++ allows the common function to be made friendly with both the classes; by allowing the functions to have access to the private data of these classes.</p>
+
+      <h4 class="subtopic">Characteristics of Friend Functions</h4>
+      <ul>
+        <li>It is not in the scope of the class in which it has been declared as friend.</li>
+        <li>Since it is not in the scope of the class, it cannot be called using the object of that class.</li>
+        <li>It can be invoked like a normal function without the help of any object.</li>
+        <li>We cannot access member names directly — must use object name and dot <code>.</code> membership operator with each member name.</li>
+        <li>It can be declared either in the public or private part of a class.</li>
+        <li>It has objects as arguments.</li>
+      </ul>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">sample</span>
+{
+    <span class="kw">int</span> a, b;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">setvalue</span>()
+    {
+        a = <span class="num">25</span>;
+        b = <span class="num">40</span>;
+    }
+    <span class="kw">friend float</span> <span class="fn">mean</span>(<span class="cls">sample</span>);
+};
+
+<span class="kw">float</span> <span class="fn">mean</span>(<span class="cls">sample</span> s)
+{
+    <span class="kw">return float</span>(s.a + s.b) / <span class="num">2.0</span>;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">sample</span> x;
+    x.<span class="fn">setvalue</span>();
+    cout &lt;&lt; <span class="str">"mean value = "</span> &lt;&lt; <span class="fn">mean</span>(x) &lt;&lt; <span class="str">"\n"</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h4 class="subtopic">Constant Member Functions</h4>
+      <p>A member function which does not alter any data in a class, when declared as constant, is called a <strong>constant member function</strong>.</p>
+      <pre><code><span class="kw">void</span> <span class="fn">mul</span>(<span class="kw">int</span>, <span class="kw">int</span>) <span class="kw">const</span>;
+<span class="kw">double</span> <span class="fn">getbalance</span>() <span class="kw">const</span>;</code></pre>
+    </div>
+
+    <!-- CONSTRUCTORS -->
+    <div class="section section-anchor" id="constructors">
+      <h2 class="chapter">Constructors</h2>
+      <div class="section-date">24-3-25</div>
+
+      <p>A constructor is a special member function whose task is to initialize the objects of its class. The constructor name is the same as the class name. The constructor is invoked whenever an object of its associated class is created.</p>
+
+      <h4 class="subtopic">Characteristics of a Constructor</h4>
+      <ul>
+        <li>Constructors should be declared in the <strong>public</strong> section.</li>
+        <li>They are invoked <strong>automatically</strong> when the objects are created.</li>
+        <li>They do not have any return type, not even <code>void</code>, and they cannot return values.</li>
+        <li>They cannot be inherited.</li>
+        <li>They can have default arguments.</li>
+        <li>We cannot refer to their addresses.</li>
+        <li>An object with a constructor cannot be used as a member of a union.</li>
+      </ul>
+
+      <h3 class="topic">Types of Constructors</h3>
+      <ol>
+        <li>Default constructor</li>
+        <li>Parameterized constructor</li>
+        <li>Copy constructor</li>
+      </ol>
+
+      <h4 class="subtopic">Default Constructor</h4>
+      <p>A constructor that accepts no parameters is called a default constructor. The default constructor for class A is <code>A::A()</code>.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">integer</span>
+{
+    <span class="kw">int</span> m, n;
+<span class="kw">public</span>:
+    <span class="fn">integer</span>(<span class="kw">void</span>)   <span class="cmt">// default constructor declaration</span>
+    ....
+};
+
+integer::<span class="fn">integer</span>(<span class="kw">void</span>)   <span class="cmt">// constructor definition</span>
+{
+    m = <span class="num">0</span>;
+    n = <span class="num">0</span>;
+}
+eg: <span class="cls">integer</span> int1;</code></pre>
+
+      <h4 class="subtopic">Parameterized Constructor</h4>
+      <p>Constructors that can take arguments are called parameterized constructors. To initialize various data elements of different objects with different values when they are created.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">integer</span>
+{
+    <span class="kw">int</span> m, n;
+<span class="kw">public</span>:
+    <span class="fn">integer</span>(<span class="kw">int</span> x, <span class="kw">int</span> y);   <span class="cmt">// Parameterized constructor declaration</span>
+};
+
+integer::<span class="fn">integer</span>(<span class="kw">int</span> x, <span class="kw">int</span> y)   <span class="cmt">// Parameterized constructor definition</span>
+{
+    m = x;
+    n = y;
+}
+
+<span class="cls">integer</span> int1;                       <span class="cmt">// object declaration</span>
+<span class="cls">integer</span> int1 = <span class="fn">integer</span>(<span class="num">0</span>, <span class="num">100</span>);     <span class="cmt">// Explicit call</span>
+<span class="cls">integer</span> int1(<span class="num">0</span>, <span class="num">100</span>);               <span class="cmt">// Implicit call</span></code></pre>
+
+      <h4 class="subtopic">Inline Constructor</h4>
+      <pre><code><span class="kw">class</span> <span class="cls">integer</span>
+{
+    <span class="kw">int</span> m, n;
+<span class="kw">public</span>:
+    <span class="fn">integer</span>(<span class="kw">int</span> x, <span class="kw">int</span> y)   <span class="cmt">// constructor definition inside class</span>
+    {
+        m = x;
+        n = y;
+    }
+};</code></pre>
+
+      <h4 class="subtopic">Multiple Constructors (Constructor Overloading)</h4>
+      <p>Constructor overloading in C++ means defining multiple constructors in the same class with different parameter types. The compiler differentiates the constructors based on the number and type of the parameters.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">Integer</span>
+{
+    <span class="kw">int</span> m, n;
+<span class="kw">public</span>:
+    <span class="fn">Integer</span>()              <span class="cmt">// ① default constructor</span>
+    {
+        m = <span class="num">0</span>;
+        n = <span class="num">0</span>;
+    }
+    <span class="fn">Integer</span>(<span class="kw">int</span> a, <span class="kw">int</span> b)   <span class="cmt">// ② parameterized constructor</span>
+    {
+        m = a;
+        n = b;
+    }
+    <span class="fn">Integer</span>(<span class="cls">Integer</span> &amp;i)     <span class="cmt">// ③ copy constructor</span>
+    {
+        m = i.m;
+        n = i.n;
+    }
+};
+
+<span class="cls">Integer</span> I1();
+<span class="cls">Integer</span> I2(<span class="num">10</span>, <span class="num">20</span>);
+<span class="cls">Integer</span> I3(I2);</code></pre>
+
+      <h4 class="subtopic">Constructors with Default Arguments</h4>
+      <pre><code>complex(<span class="kw">float</span> real, <span class="kw">float</span> image = <span class="num">0</span>);   <span class="cmt">// default argument</span>
+
+complex <span class="fn">c</span>(<span class="num">5.0</span>);         <span class="cmt">// assigns 5.0 to real, 0.0 to image</span>
+complex <span class="fn">c</span>(<span class="num">2.0</span>, <span class="num">3.0</span>);    <span class="cmt">// assigns 2.0 to real, 3.0 to image</span></code></pre>
+
+      <h4 class="subtopic">Copy Constructor</h4>
+      <p>A copy constructor is used to declare and initialize an object using another existing object.</p>
+      <pre><code><span class="cls">Integer</span> <span class="fn">I2</span>(I1);     <span class="cmt">// copy constructor called — initializes I2 with I1</span>
+<span class="cls">Integer</span> I2 = I1;    <span class="cmt">// equivalent statement</span>
+
+<span class="cmt">// Note: I2 = I1 does NOT use copy constructor — it directly assigns values</span></code></pre>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">code</span>
+{
+    <span class="kw">int</span> id;
+<span class="kw">public</span>:
+    <span class="fn">code</span>() {}
+    <span class="fn">code</span>(<span class="kw">int</span> a) { id = a; }
+    <span class="fn">code</span>(<span class="cls">code</span> &amp;x) { id = x.id; }   <span class="cmt">// copy constructor</span>
+    <span class="kw">void</span> <span class="fn">display</span>(<span class="kw">void</span>) { cout &lt;&lt; id; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">code</span> <span class="fn">A</span>(<span class="num">100</span>);
+    <span class="cls">code</span> <span class="fn">B</span>(A);
+    <span class="cls">code</span> C = A;
+    <span class="cls">code</span> D;
+    D = A;
+    cout &lt;&lt; <span class="str">"\n id of A:"</span>; A.<span class="fn">display</span>();
+    cout &lt;&lt; <span class="str">"\n id of B:"</span>; B.<span class="fn">display</span>();
+    cout &lt;&lt; <span class="str">"\n id of C:"</span>; C.<span class="fn">display</span>();
+    cout &lt;&lt; <span class="str">"\n id of D:"</span>; D.<span class="fn">display</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">id of A: 100
+id of B: 100
+id of C: 100
+id of D: 100</div>
+    </div>
+
+    <!-- DESTRUCTORS -->
+    <div class="section section-anchor" id="destructors">
+      <h2 class="chapter">Destructors</h2>
+
+      <p>A destructor is used to destroy the objects that have been created by a constructor. Like a constructor, a destructor is a member function whose name is the same as the class name but it is preceded by a <strong>tilde (~) symbol</strong>.</p>
+      <pre><code>~integer();
+{
+}</code></pre>
+      <ul>
+        <li>A destructor <strong>never takes any argument</strong> nor does it return any value.</li>
+        <li>It will be invoked <strong>implicitly</strong> by the compiler when you exit from the program.</li>
+      </ul>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> count = <span class="num">0</span>;
+<span class="kw">class</span> <span class="cls">test</span>
+{
+<span class="kw">public</span>:
+    <span class="fn">test</span>()
+    {
+        count++;
+        cout &lt;&lt; <span class="str">"\n\n constructor msg: object number"</span> &lt;&lt; count &lt;&lt; <span class="str">"created"</span>;
+    }
+    ~<span class="fn">test</span>()
+    {
+        cout &lt;&lt; <span class="str">"\n\n Destructor msg: object number"</span> &lt;&lt; count &lt;&lt; <span class="str">"destroyed"</span>;
+        count--;
+    }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    cout &lt;&lt; <span class="str">"Inside the main block"</span>;
+    cout &lt;&lt; <span class="str">"\n\n Creating first object T1"</span>;
+    <span class="cls">test</span> T1;
+    {   <span class="cmt">// Block 1</span>
+        cout &lt;&lt; <span class="str">"\n\n Inside block 1"</span>;
+        cout &lt;&lt; <span class="str">"\n\n Creating two more objects T2 and T3"</span>;
+        <span class="cls">test</span> T2, T3;
+        cout &lt;&lt; <span class="str">"\n\n Leaving Block 1"</span>;
+    }
+    cout &lt;&lt; <span class="str">"\n\n Back inside the main block"</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="note-box">After the last line of program runs, the destructor is invoked and it destroys the remaining object.</div>
+    </div>
+
+    <!-- POINTERS -->
+    <div class="section section-anchor" id="pointers">
+      <h2 class="chapter">Pointers</h2>
+      <div class="section-date">04-4-25</div>
+
+      <p>A pointer is a special kind of variable which stores the address of another variable as its value.</p>
+      <pre><code><span class="cmt">// Pointer Declaration Syntax</span>
+datatype * pointer_variable;
+<span class="kw">int</span> * ptr;
+
+<span class="cmt">// Declaration and Initialization</span>
+<span class="kw">int</span> *ptr, a;
+ptr = &amp;a;</code></pre>
+
+      <h3 class="topic">Pointer Expression and Pointer Arithmetic</h3>
+      <ul>
+        <li>A pointer can be incremented or decremented.</li>
+        <li>An integer can be added to or subtracted from a pointer.</li>
+        <li>One pointer variable can be subtracted from another.</li>
+      </ul>
+
+      <h3 class="topic">Pointers to Objects</h3>
+      <pre><code><span class="cls">item</span> x;               <span class="cmt">// object creation</span>
+<span class="cls">item</span> *ptr = &amp;x;       <span class="cmt">// pointer declaration + initialization</span>
+
+x.<span class="fn">getdata</span>(<span class="num">100</span>, <span class="num">75.50</span>);
+x.<span class="fn">show</span>();
+<span class="cmt">// OR using pointer:</span>
+ptr-&gt;<span class="fn">getdata</span>(<span class="num">100</span>, <span class="num">75.50</span>);
+ptr-&gt;<span class="fn">show</span>();</code></pre>
+
+      <h3 class="topic">Pointer with Arrays</h3>
+      <pre><code><span class="kw">int</span> *nptr;
+nptr = number[<span class="num">0</span>];
+<span class="cmt">// OR</span>
+nptr = number;</code></pre>
+
+      <h3 class="topic">Pointers and Strings</h3>
+      <pre><code><span class="kw">char</span> num[] = <span class="str">"one"</span>;       <span class="cmt">// [ o | n | e | \0 ]</span>
+<span class="kw">char</span> *numptr = <span class="str">"one"</span>;    <span class="cmt">// numptr points to address of 'o'</span></code></pre>
+    </div>
+
+    <!-- ──────────────── MODULE 3 ──────────────── -->
+
+    <div class="section section-anchor" id="inheritance">
+      <div class="module-badge">Module 3</div>
+      <h2 class="chapter">Inheritance</h2>
+
+      <div class="diagram">  [A]  ← Base / parent class
+   ↓
+  [B]  ← Sub / derived / child class</div>
+
+      <p>The mechanism of deriving a new class from an old class is called <strong>inheritance</strong>.</p>
+      <ul>
+        <li><strong>Base class:</strong> the old class from which a new class is derived.</li>
+        <li><strong>Derived class:</strong> the new class derived from the base class.</li>
+      </ul>
+
+      <h3 class="topic">Types of Inheritance</h3>
+      <table>
+        <tr><th>Type</th><th>Description</th><th>Diagram</th></tr>
+        <tr><td><strong>Single</strong></td><td>A derived class with only one base class.</td><td>A → B</td></tr>
+        <tr><td><strong>Multiple</strong></td><td>A derived class with multiple base classes.</td><td>A, B → C</td></tr>
+        <tr><td><strong>Multilevel</strong></td><td>Deriving a class from another derived class.</td><td>A → B → C</td></tr>
+        <tr><td><strong>Hierarchical</strong></td><td>Multiple classes derived from a single parent class.</td><td>A → B, C, D</td></tr>
+        <tr><td><strong>Hybrid</strong></td><td>Combination of two or more types of inheritance.</td><td>Mixed</td></tr>
+      </table>
+
+      <h4 class="subtopic">Defining a Derived Class</h4>
+      <pre><code><span class="kw">class</span> <span class="cls">derived_class_name</span> : visibility_mode <span class="cls">base_class_name</span>
+{
+    ...   <span class="cmt">// members of derived class</span>
+}</code></pre>
+
+      <div class="note-box">Visibility mode is optional (<code>public</code> or <code>private</code>). Default is <code>private</code>.</div>
+    </div>
+
+    <!-- SINGLE INHERITANCE -->
+    <div class="section section-anchor" id="single-inh">
+      <h2 class="chapter">Single Inheritance</h2>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">B</span>
+{
+    <span class="kw">int</span> a;            <span class="cmt">// private, not inheritable</span>
+<span class="kw">public</span>:
+    <span class="kw">int</span> b;            <span class="cmt">// public, inheritable</span>
+    <span class="kw">void</span> <span class="fn">set_ab</span>();
+    <span class="kw">int</span> <span class="fn">get_a</span>(<span class="kw">void</span>);
+    <span class="kw">void</span> <span class="fn">show_a</span>(<span class="kw">void</span>);
+};
+
+<span class="kw">class</span> <span class="cls">D</span>: <span class="kw">public</span> <span class="cls">B</span>   <span class="cmt">// public declaration of derived class</span>
+{
+    <span class="kw">int</span> c;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">mul</span>(<span class="kw">void</span>);
+    <span class="kw">void</span> <span class="fn">display</span>(<span class="kw">void</span>);
+};</code></pre>
+
+      <h4 class="subtopic">Making a Private Member Inheritable</h4>
+      <pre><code><span class="kw">class</span> <span class="cls">alpha</span>
+{
+<span class="kw">private</span>:      <span class="cmt">// visible to member functions within its class only</span>
+<span class="kw">protected</span>:    <span class="cmt">// visible to member functions of its own AND derived class</span>
+<span class="kw">public</span>:       <span class="cmt">// visible to all functions in the program</span>
+};</code></pre>
+
+      <table>
+        <tr><th>In Base Class</th><th>public inheritance</th><th>private inheritance</th></tr>
+        <tr><td><code>private</code></td><td>Not inheritable</td><td>Not inheritable</td></tr>
+        <tr><td><code>protected</code></td><td>protected in derived</td><td>private in derived</td></tr>
+        <tr><td><code>public</code></td><td>public in derived</td><td>private in derived</td></tr>
+      </table>
+    </div>
+
+    <!-- MULTILEVEL INHERITANCE -->
+    <div class="section section-anchor" id="multilevel-inh">
+      <h2 class="chapter">Multilevel Inheritance</h2>
+      <div class="section-date">9-4-25</div>
+
+      <div class="diagram">class A { };          ← Base class
+class B: public A { }; ← Intermediate base class
+class C: public B { }; ← Derived class</div>
+
+      <pre><code><span class="kw">class</span> <span class="cls">student</span>          <span class="cmt">// Base class</span>
+{
+<span class="kw">protected</span>: <span class="kw">int</span> roll_number;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">get_number</span>(<span class="kw">int</span>);
+    <span class="kw">void</span> <span class="fn">put_number</span>(<span class="kw">void</span>);
+};
+
+<span class="kw">class</span> <span class="cls">test</span>: <span class="kw">public</span> <span class="cls">student</span>   <span class="cmt">// Intermediate class</span>
+{
+<span class="kw">protected</span>: <span class="kw">float</span> sub1, sub2;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">get_mark</span>(<span class="kw">float</span>, <span class="kw">float</span>);
+    <span class="kw">void</span> <span class="fn">put_marks</span>(<span class="kw">void</span>);
+};
+
+<span class="kw">class</span> <span class="cls">result</span>: <span class="kw">public</span> <span class="cls">test</span>   <span class="cmt">// Derived class</span>
+{
+    <span class="kw">float</span> total;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">display</span>(<span class="kw">void</span>);
+};</code></pre>
+    </div>
+
+    <!-- MULTIPLE INHERITANCE -->
+    <div class="section section-anchor" id="multiple-inh">
+      <h2 class="chapter">Multiple Inheritance</h2>
+
+      <p>A class that can inherit the attributes of 2 or more base classes. Multiple inheritance allows us to combine the features of several existing classes.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">D</span>: visibility <span class="cls">B1</span>, visibility <span class="cls">B2</span>, .... visibility <span class="cls">Bn</span>
+{
+    ...
+    (Body of D)
+}
+
+<span class="cmt">// Example</span>
+<span class="kw">class</span> <span class="cls">P</span>: <span class="kw">public</span> <span class="cls">M</span>, <span class="kw">public</span> <span class="cls">N</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">display</span>(<span class="kw">void</span>);
+}</code></pre>
+    </div>
+
+    <!-- HIERARCHICAL INHERITANCE -->
+    <div class="section section-anchor" id="hierarchical-inh">
+      <h2 class="chapter">Hierarchical Inheritance</h2>
+
+      <p>Multiple classes are derived from a single base class.</p>
+      <div class="diagram">       Student
+       /    |    \
+    Arts  Engg  Medical
+           /  \    \
+         Mech  EC  Civil</div>
+
+      <pre><code><span class="kw">class</span> <span class="cls">Animal</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">eat</span>() { cout &lt;&lt; <span class="str">"Eating\n"</span>; }
+};
+
+<span class="kw">class</span> <span class="cls">Dog</span>: <span class="kw">public</span> <span class="cls">Animal</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">bark</span>() { cout &lt;&lt; <span class="str">"Barking\n"</span>; }
+};
+
+<span class="kw">class</span> <span class="cls">Cat</span>: <span class="kw">public</span> <span class="cls">Animal</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">run</span>() { cout &lt;&lt; <span class="str">"Running...\n"</span>; }
+};</code></pre>
+    </div>
+
+    <!-- HYBRID INHERITANCE -->
+    <div class="section section-anchor" id="hybrid-inh">
+      <h2 class="chapter">Hybrid Inheritance</h2>
+
+      <p>Combination of two or more types of inheritance.</p>
+      <div class="diagram">student (roll_number)
+    ↓
+  test (part1, part2)   +   sports (score)
+           ↓    (multiple)      ↓
+              result (total)</div>
+
+      <pre><code><span class="kw">class</span> <span class="cls">result</span>: <span class="kw">public</span> <span class="cls">test</span>, <span class="kw">public</span> <span class="cls">sports</span>
+{
+    <span class="kw">float</span> total;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">display</span>(<span class="kw">void</span>);
+};</code></pre>
+    </div>
+
+    <!-- VIRTUAL BASE CLASS -->
+    <div class="section section-anchor" id="virtual-base">
+      <h2 class="chapter">Virtual Base Class</h2>
+
+      <div class="diagram">      Grandparent
+      /           \
+ Parent 1      Parent 2
+      \         /
+         Child        ← multipath inheritance</div>
+
+      <p>To avoid the data member being duplicated when inherited through multiple paths, we declare the base class as <strong>virtual</strong>.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">test</span>: <span class="kw">virtual public</span> <span class="cls">student</span>
+{
+    ...
+};
+
+<span class="kw">class</span> <span class="cls">sports</span>: <span class="kw">public virtual</span> <span class="cls">student</span>
+{
+    ...
+};
+
+<span class="kw">class</span> <span class="cls">result</span>: <span class="kw">public</span> <span class="cls">test</span>, <span class="kw">public</span> <span class="cls">sports</span>
+{
+    ...
+};</code></pre>
+
+      <h3 class="topic">Abstract Class</h3>
+      <p>An abstract class is one that is not used to create objects. It is designed only to act as a base class. An abstract class must have at least one <strong>pure virtual function</strong> — it has no definition in the base class and must be overridden in the derived class.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">vehicle</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">virtual void</span> <span class="fn">Spec</span>() = <span class="num">0</span>;   <span class="cmt">// pure virtual function</span>
+};
+
+<span class="kw">class</span> <span class="cls">LMV</span>: <span class="kw">public</span> <span class="cls">vehicle</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">spec</span>() { ... }   <span class="cmt">// must override</span>
+};</code></pre>
+    </div>
+
+    <!-- CONSTRUCTORS IN DERIVED CLASS -->
+    <div class="section section-anchor" id="constructors-derived">
+      <h2 class="chapter">Constructors in Derived Class</h2>
+      <div class="section-date">16-4-25</div>
+
+      <table>
+        <tr><th>Method of Inheritance</th><th>Order of Execution</th></tr>
+        <tr><td><code>class B: public A</code></td><td>A() → B()</td></tr>
+        <tr><td><code>class A: public B, public C</code></td><td>B() → C() → A()</td></tr>
+        <tr><td><code>class A: public B, virtual public C</code></td><td>C() → B() → A()</td></tr>
+      </table>
+
+      <div class="imp-box">Destructors are called in the <strong>opposite order</strong> of the constructor calls.</div>
+
+      <h4 class="subtopic">Initialization List in Constructor</h4>
+      <pre><code>constructor(arg_list) : initialization_section
+{
+    assignment_section
+}
+
+<span class="cmt">// Example</span>
+<span class="kw">class</span> <span class="cls">xyz</span>
+{
+    <span class="kw">int</span> a, b;
+<span class="kw">public</span>:
+    <span class="fn">xyz</span>(<span class="kw">int</span> i, <span class="kw">int</span> j): a(i), b(<span class="num">2</span>*i)   <span class="cmt">// initialization list</span>
+    {
+    }
+};</code></pre>
+    </div>
+
+    <!-- POLYMORPHISM -->
+    <div class="section section-anchor" id="polymorphism">
+      <h2 class="chapter">Polymorphism</h2>
+
+      <p>Polymorphism in C++ means one function or one object can behave in different ways depending on the situation.</p>
+
+      <div class="diagram">Polymorphism
+├── Compile time polymorphism
+│   ├── Function overloading
+│   └── Operator overloading
+└── Run time polymorphism
+    └── Virtual function</div>
+
+      <h3 class="topic">Static Binding (Compile Time)</h3>
+      <p>A function call is connected to the actual function at <strong>compile time</strong>.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">A</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">display</span>()
+    { cout &lt;&lt; <span class="str">"Display of A\n"</span>; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">A</span> obj;
+    obj.<span class="fn">display</span>();   <span class="cmt">// resolved at compile time</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h3 class="topic">Dynamic Binding (Run Time)</h3>
+      <p>Function call is connected to the function at <strong>run time</strong>. It happens when you use virtual functions and pointers or references.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">A</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">virtual void</span> <span class="fn">display</span>()
+    { cout &lt;&lt; <span class="str">"Display of A\n"</span>; }
+};
+
+<span class="kw">class</span> <span class="cls">B</span>: <span class="kw">public</span> <span class="cls">A</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">display</span>()
+    { cout &lt;&lt; <span class="str">"Display of B\n"</span>; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">A</span>* ptr;      <span class="cmt">// base class pointer</span>
+    <span class="cls">B</span> obj;       <span class="cmt">// derived class object</span>
+    ptr = &amp;obj;  <span class="cmt">// base class pointer pointing to derived class object</span>
+    ptr-&gt;<span class="fn">display</span>();   <span class="cmt">// → "Display of B" — DYNAMIC BINDING</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h3 class="topic">Function Overloading</h3>
+      <p>In C++ a class can have multiple functions with the same name but different parameters (type or number). The compiler decides which one to use based on the arguments passed.</p>
+
+      <pre><code><span class="kw">class</span> <span class="cls">print</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">show</span>(<span class="kw">int</span> a)
+    { cout &lt;&lt; <span class="str">"Integer: "</span> &lt;&lt; a &lt;&lt; <span class="str">"\n"</span>; }
+    <span class="kw">void</span> <span class="fn">show</span>(<span class="kw">double</span> b)
+    { cout &lt;&lt; <span class="str">"Double: "</span> &lt;&lt; b &lt;&lt; <span class="str">"\n"</span>; }
+    <span class="kw">void</span> <span class="fn">show</span>(string s)
+    { cout &lt;&lt; <span class="str">"String: "</span> &lt;&lt; s &lt;&lt; <span class="str">"\n"</span>; }
+};</code></pre>
+    </div>
+
+    <!-- OPERATOR OVERLOADING -->
+    <div class="section section-anchor" id="operator-overload">
+      <h2 class="chapter">Operator Overloading</h2>
+
+      <p>Operator overloading in C++ allows you to redefine the meaning of operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> etc.) for user defined data types like classes and structures.</p>
+
+      <h4 class="subtopic">Operators that CANNOT be overloaded</h4>
+      <ol>
+        <li>Class member access operators (<code>.</code> , <code>.*</code>)</li>
+        <li>Scope resolution operator (<code>::</code>)</li>
+        <li>Size operator (<code>sizeof</code>)</li>
+        <li>Conditional operator (<code>?:</code>)</li>
+      </ol>
+
+      <h4 class="subtopic">Defining Operator Overloading</h4>
+      <pre><code>returntype classname::operator op(argument)
+{
+    function body
+}
+<span class="cmt">// operator functions are declared in the class using prototype</span>
+<span class="kw">int</span> <span class="kw">operator</span>+();</code></pre>
+
+      <h4 class="subtopic">Steps</h4>
+      <ol>
+        <li>Create a class that defines the data type to be used in the overloading operation.</li>
+        <li>Declare operator function <code>operator op()</code> in the public part of the class. It may be either a member function or a friend function.</li>
+        <li>Define the operator function to implement the required operations.</li>
+      </ol>
+
+      <h3 class="topic">Overloading Unary Operator</h3>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">space</span>
+{
+    <span class="kw">int</span> x, y, z;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">getdata</span>(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> c);
+    <span class="kw">void</span> <span class="fn">display</span>(<span class="kw">void</span>);
+    <span class="kw">void</span> <span class="kw">operator</span>-();
+};
+
+<span class="kw">void</span> space::<span class="kw">operator</span>-()
+{
+    x = -x;
+    y = -y;
+    z = -z;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">space</span> s;
+    s.<span class="fn">getdata</span>(<span class="num">10</span>, -<span class="num">20</span>, -<span class="num">30</span>);
+    cout &lt;&lt; <span class="str">"S ="</span>; s.<span class="fn">display</span>();
+    -s;   <span class="cmt">// invoke operator overloading</span>
+    cout &lt;&lt; <span class="str">"-S ="</span>; s.<span class="fn">display</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">S=
+X = 10
+Y = -20
+Z = -30
+-S=
+X = -10
+Y = 20
+Z = 30</div>
+
+      <h3 class="topic">Overloading Binary Operator</h3>
+      <pre><code><span class="kw">class</span> <span class="cls">complex</span>
+{
+    <span class="kw">float</span> x, y;
+<span class="kw">public</span>:
+    <span class="fn">complex</span>();
+    <span class="fn">complex</span>(<span class="kw">float</span> real, <span class="kw">float</span> imag) { x = real; y = imag; }
+    <span class="cls">complex</span> <span class="kw">operator</span>+(<span class="cls">complex</span>);
+    <span class="kw">void</span> <span class="fn">display</span>(<span class="kw">void</span>);
+};
+
+<span class="cls">complex</span> complex::<span class="kw">operator</span>+(<span class="cls">complex</span> c)
+{
+    <span class="cls">complex</span> temp;
+    temp.x = x + c.x;
+    temp.y = y + c.y;
+    <span class="kw">return</span> temp;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">C1 = 2.5+j3.5
+C2 = 1.6+j2.7
+C3 = 4.1+j6.2</div>
+    </div>
+
+    <!-- ──────────────── MODULE 4 ──────────────── -->
+
+    <div class="section section-anchor" id="virtual-functions">
+      <div class="module-badge">Module 4</div>
+      <h2 class="chapter">Virtual Functions</h2>
+
+      <p>We use virtual functions to achieve <strong>runtime polymorphism</strong>.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">Base</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">display</span>()
+    { cout &lt;&lt; <span class="str">"Display base"</span>; }
+
+    <span class="kw">virtual void</span> <span class="fn">show</span>()   <span class="cmt">// virtual function</span>
+    { cout &lt;&lt; <span class="str">"Show base"</span>; }
+};
+
+<span class="kw">class</span> <span class="cls">Derived</span>: <span class="kw">public</span> <span class="cls">Base</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">display</span>()
+    { cout &lt;&lt; <span class="str">"Display derived"</span>; }
+
+    <span class="kw">void</span> <span class="fn">show</span>()   <span class="cmt">// overrides virtual function</span>
+    { cout &lt;&lt; <span class="str">"Show derived"</span>; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="cls">Base</span> B;
+    <span class="cls">Derived</span> D;
+    <span class="cls">Base</span> *bptr;
+    bptr = &amp;B;
+    bptr-&gt;<span class="fn">display</span>();   <span class="cmt">// Display base  (static binding)</span>
+    bptr-&gt;<span class="fn">show</span>();      <span class="cmt">// Show base</span>
+    bptr = &amp;D;
+    bptr-&gt;<span class="fn">display</span>();   <span class="cmt">// Display base  (static — not virtual)</span>
+    bptr-&gt;<span class="fn">show</span>();      <span class="cmt">// Show derived  (dynamic — virtual)</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h3 class="topic">Pointers to Derived Classes</h3>
+      <ul>
+        <li>A pointer to a base class can also point to a derived class object.</li>
+        <li>This enables polymorphism and dynamic binding in C++.</li>
+        <li>Base class pointer gives limited access; derived class pointer gives full access.</li>
+      </ul>
+      <pre><code><span class="cls">BC</span>* bptr;      <span class="cmt">// pointer to class BC type</span>
+<span class="cls">BC</span> b;          <span class="cmt">// base class object</span>
+<span class="cls">DC</span> d;          <span class="cmt">// derived class object</span>
+bptr = &amp;b;     <span class="cmt">// bptr points to object b</span>
+bptr = &amp;d;     <span class="cmt">// bptr now points to object d</span></code></pre>
+    </div>
+
+    <!-- PURE VIRTUAL -->
+    <div class="section section-anchor" id="pure-virtual">
+      <h2 class="chapter">Pure Virtual Functions</h2>
+
+      <pre><code><span class="kw">virtual void</span> <span class="fn">display</span>() = <span class="num">0</span>;   <span class="cmt">// pure virtual function</span></code></pre>
+
+      <ul>
+        <li>No definition in base class.</li>
+        <li>Must be defined in the derived class.</li>
+        <li>Acts as a placeholder.</li>
+        <li>Makes the class <strong>abstract</strong>.</li>
+        <li>Abstract class must contain at least one pure virtual function.</li>
+      </ul>
+
+      <pre><code><span class="kw">class</span> <span class="cls">Balagurusamy</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">virtual void</span> <span class="fn">example</span>() = <span class="num">0</span>;   <span class="cmt">// pure virtual</span>
+};
+
+<span class="kw">class</span> <span class="cls">C</span>: <span class="kw">public</span> <span class="cls">Balagurusamy</span>
+{
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">example</span>()
+    { cout &lt;&lt; <span class="str">"textbook written by Balagurusamy"</span>; }
+};</code></pre>
+    </div>
+
+    <!-- FILE I/O -->
+    <div class="section section-anchor" id="file-io">
+      <h2 class="chapter">File I/O</h2>
+
+      <h3 class="topic">Types of Data Communication</h3>
+      <ol>
+        <li>Data transfer between console unit and program.</li>
+        <li>Data transfer between program and disk file.</li>
+      </ol>
+
+      <h3 class="topic">Classes for fstream Operations</h3>
+      <table>
+        <tr><th>Class</th><th>Purpose</th></tr>
+        <tr><td><code>ifstream</code></td><td>For reading from files</td></tr>
+        <tr><td><code>ofstream</code></td><td>For writing to files</td></tr>
+        <tr><td><code>fstream</code></td><td>For both reading and writing</td></tr>
+      </table>
+
+      <div class="note-box">All file handling classes are declared in the <code>fstream</code> header file. Must include <code>#include&lt;fstream&gt;</code>.</div>
+
+      <h4 class="subtopic">Opening Files — Method 1: Using Constructor</h4>
+      <pre><code>ofstream outfile(<span class="str">"results"</span>);   <span class="cmt">// creates/opens file "results" for output</span>
+ifstream infile(<span class="str">"data"</span>);       <span class="cmt">// opens file "data" for input</span></code></pre>
+
+      <h4 class="subtopic">Opening Files — Method 2: Using open()</h4>
+      <p>Function <code>open()</code> can be used to open multiple files that use the same stream object.</p>
+      <pre><code>ofstream outfile;
+outfile.<span class="fn">open</span>(<span class="str">"DATA"</span>);
+...
+outfile.<span class="fn">close</span>();</code></pre>
+
+      <h4 class="subtopic">Program — Working with a Single File</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="pp">#include&lt;fstream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    ofstream <span class="fn">outf</span>(<span class="str">"ITEM"</span>);
+    cout &lt;&lt; <span class="str">"Enter item name"</span>;
+    <span class="kw">char</span> name[<span class="num">30</span>];
+    cin &gt;&gt; name;
+    outf &lt;&lt; name &lt;&lt; <span class="str">"\n"</span>;
+    cout &lt;&lt; <span class="str">"Enter item cost"</span>;
+    <span class="kw">float</span> cost;
+    cin &gt;&gt; cost;
+    outf &lt;&lt; cost &lt;&lt; <span class="str">"\n"</span>;
+    outf.<span class="fn">close</span>();
+
+    ifstream <span class="fn">inf</span>(<span class="str">"ITEM"</span>);
+    inf &gt;&gt; name;
+    inf &gt;&gt; cost;
+    cout &lt;&lt; <span class="str">"\nItem name: "</span> &lt;&lt; name &lt;&lt; <span class="str">"\n"</span>;
+    cout &lt;&lt; <span class="str">"Item cost: "</span> &lt;&lt; cost &lt;&lt; <span class="str">"\n"</span>;
+    inf.<span class="fn">close</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Enter item name: CD-ROM
+Enter item cost: 250
+Item name: CD-ROM
+Item cost: 250</div>
+
+      <h4 class="subtopic">Detecting End of File (EOF)</h4>
+
+      <p><strong>Method 1:</strong> Use file stream object in while loop:</p>
+      <pre><code><span class="kw">while</span>(fin)   <span class="cmt">// fin returns 0 on any error including EOF</span>
+{
+    ...
+}</code></pre>
+
+      <p><strong>Method 2:</strong> Use the <code>eof()</code> function:</p>
+      <pre><code><span class="kw">if</span>(fin.<span class="fn">eof</span>() != <span class="num">0</span>)
+{
+    exit(<span class="num">1</span>);   <span class="cmt">// eof() returns non-zero if EOF is reached</span>
+}</code></pre>
+    </div>
+
+    <!-- FILE MODES -->
+    <div class="section section-anchor" id="file-modes">
+      <h2 class="chapter">File Modes & File Pointers</h2>
+
+      <h3 class="topic">Common File Modes</h3>
+      <table>
+        <tr><th>Mode</th><th>Description</th></tr>
+        <tr><td><code>ios::app</code></td><td>Append to end of file</td></tr>
+        <tr><td><code>ios::ate</code></td><td>Go to end-of-file on opening</td></tr>
+        <tr><td><code>ios::binary</code></td><td>Open as binary file</td></tr>
+        <tr><td><code>ios::in</code></td><td>Open for reading</td></tr>
+        <tr><td><code>ios::out</code></td><td>Open for writing</td></tr>
+        <tr><td><code>ios::nocreate</code></td><td>Fail if file does not exist</td></tr>
+        <tr><td><code>ios::noreplace</code></td><td>Fail if file already exists</td></tr>
+        <tr><td><code>ios::trunc</code></td><td>Delete file contents if it exists</td></tr>
+      </table>
+
+      <pre><code>ifstream fin;
+fin.<span class="fn">open</span>(<span class="str">"data.txt"</span>, ios::in);
+ofstream fout;
+fout.<span class="fn">open</span>(<span class="str">"data.txt"</span>, ios::app);</code></pre>
+
+      <h3 class="topic">File Pointer Manipulation Functions</h3>
+      <table>
+        <tr><th>Function</th><th>Description</th></tr>
+        <tr><td><code>seekg()</code></td><td>Moves input (get) pointer to specified location</td></tr>
+        <tr><td><code>seekp()</code></td><td>Moves output (put) pointer to specified location</td></tr>
+        <tr><td><code>tellg()</code></td><td>Returns the current position of input pointer</td></tr>
+        <tr><td><code>tellp()</code></td><td>Returns the current position of output pointer</td></tr>
+      </table>
+
+      <h4 class="subtopic">Specifying Positions</h4>
+      <ul>
+        <li><code>ios::beg</code> — Start of file</li>
+        <li><code>ios::cur</code> — Current position</li>
+        <li><code>ios::end</code> — End of file</li>
+      </ul>
+    </div>
+
+  </div><!-- end content-wrap -->
+</main>
+
+<script>
+  // Sidebar toggle
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  // Active TOC highlight
+  const sections = document.querySelectorAll('.section-anchor');
+  const tocLinks = document.querySelectorAll('.toc-item[href]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        tocLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + id) {
+            link.classList.add('active');
+          }
+        });
+        // update progress
+        const pageMap = {
+          'cover': '1', 'pop': '1-2', 'oop': '2', 'basic-concepts': '6-8',
+          'cpp-intro': '9', 'hello-world': '3', 'io-ops': '4',
+          'control': '9-10', 'loops': '11', 'functions': '13-16',
+          'class-objects': '5,16', 'member-functions': '17-18', 'static-members': '19-21',
+          'arrays-objects': '21-23', 'friend-functions': '24-25', 'constructors': '26-30',
+          'destructors': '32', 'pointers': '33-34',
+          'inheritance': '35', 'single-inh': '36-37', 'multilevel-inh': '38-39',
+          'multiple-inh': '39-40', 'hierarchical-inh': '40-41', 'hybrid-inh': '41-42',
+          'virtual-base': '42-43', 'constructors-derived': '44-46',
+          'polymorphism': '46-48', 'operator-overload': '48-51',
+          'virtual-functions': '52-54', 'pure-virtual': '54-55',
+          'file-io': '55-57', 'file-modes': '58'
+        };
+        const pg = pageMap[id] || '';
+        if (pg) document.getElementById('progress-txt').textContent = 'Page ' + pg + ' of 58';
+      }
+    });
+  }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Close sidebar when a link is clicked on mobile
+  tocLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 800) {
+        document.getElementById('sidebar').classList.remove('open');
+      }
+    });
+  });
+</script>
+</body>
+</html>
