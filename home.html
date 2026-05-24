@@ -563,6 +563,13 @@
   <a href="#pure-virtual" class="toc-item">Pure Virtual Functions</a>
   <a href="#file-io" class="toc-item">File I/O</a>
   <a href="#file-modes" class="toc-item">File Modes & Pointers</a>
+
+  <span class="toc-item module">PYQ — Model Paper</span>
+  <a href="#pyq-short" class="toc-item">Short Type Questions</a>
+  <a href="#pyq-mod1" class="toc-item">Module I — Q&A</a>
+  <a href="#pyq-mod2" class="toc-item">Module II — Q&A</a>
+  <a href="#pyq-mod3" class="toc-item">Module III — Q&A</a>
+  <a href="#pyq-mod4" class="toc-item">Module IV — Q&A</a>
 </nav>
 
 <!-- MENU TOGGLE -->
@@ -2346,6 +2353,794 @@ fout.<span class="fn">open</span>(<span class="str">"data.txt"</span>, ios::app)
         <li><code>ios::cur</code> — Current position</li>
         <li><code>ios::end</code> — End of file</li>
       </ul>
+    </div>
+
+    <!-- ──────────────── PYQ ──────────────── -->
+
+    <div class="section section-anchor" id="pyq-short">
+      <div class="module-badge" style="background:#6b4c9a;">Previous Year Questions — Model Paper</div>
+      <h2 class="chapter">Part A — Short Type Questions</h2>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--ink-muted);">5 × 2 = 10 marks &nbsp;|&nbsp; Time: 3 Hours &nbsp;|&nbsp; Max Marks: 50</p>
+
+      <h3 class="topic">Q1. Differentiate between Constructor and Destructor.</h3>
+      <table>
+        <tr><th>Feature</th><th>Constructor</th><th>Destructor</th></tr>
+        <tr><td>Purpose</td><td>Initializes object when created</td><td>Destroys object when it goes out of scope</td></tr>
+        <tr><td>Name</td><td>Same as class name</td><td>Same as class name preceded by ~ (tilde)</td></tr>
+        <tr><td>Arguments</td><td>Can take arguments</td><td>Cannot take any arguments</td></tr>
+        <tr><td>Return type</td><td>No return type</td><td>No return type</td></tr>
+        <tr><td>Invocation</td><td>Called automatically when object is created</td><td>Called automatically when object is destroyed</td></tr>
+        <tr><td>Overloading</td><td>Can be overloaded</td><td>Cannot be overloaded</td></tr>
+        <tr><td>Number</td><td>Multiple constructors allowed</td><td>Only one destructor per class</td></tr>
+      </table>
+      <pre><code><span class="kw">class</span> <span class="cls">Demo</span> {
+<span class="kw">public</span>:
+    <span class="fn">Demo</span>() { cout &lt;&lt; <span class="str">"Constructor called"</span>; }   <span class="cmt">// Constructor</span>
+    ~<span class="fn">Demo</span>() { cout &lt;&lt; <span class="str">"Destructor called"</span>; }    <span class="cmt">// Destructor</span>
+};</code></pre>
+      <p>When an object of <code>Demo</code> is created, the constructor runs first. When the object goes out of scope or the program ends, the destructor is automatically invoked by the compiler to free resources.</p>
+
+      <h3 class="topic">Q2. Explain the use of 'this' pointer.</h3>
+      <p>The <code>this</code> pointer is a special implicit pointer available inside every non-static member function of a class. It automatically points to the object that invoked the member function.</p>
+      <h4 class="subtopic">Key uses:</h4>
+      <ul>
+        <li>To refer to the calling object's members when there is a name conflict between member variables and function parameters.</li>
+        <li>To return the calling object from a member function.</li>
+        <li>To pass the current object as an argument to another function.</li>
+      </ul>
+      <pre><code><span class="kw">class</span> <span class="cls">Sample</span> {
+    <span class="kw">int</span> x;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">setx</span>(<span class="kw">int</span> x) {
+        <span class="kw">this</span>-&gt;x = x;   <span class="cmt">// 'this->x' is member variable, 'x' is parameter</span>
+    }
+    <span class="cls">Sample</span>&amp; <span class="fn">getobj</span>() {
+        <span class="kw">return</span> *<span class="kw">this</span>;   <span class="cmt">// returns the calling object</span>
+    }
+};</code></pre>
+      <p>Here, <code>this-&gt;x</code> refers to the data member of the object, while <code>x</code> alone refers to the local parameter. The <code>this</code> pointer helps distinguish between the two. Its type is <code>ClassName* const</code>.</p>
+
+      <h3 class="topic">Q3. What is the use of new and delete operators?</h3>
+      <p>In C++, <code>new</code> and <code>delete</code> are memory management operators used for dynamic memory allocation and deallocation at runtime.</p>
+      <h4 class="subtopic">new operator</h4>
+      <ul>
+        <li>Allocates memory from the heap (free store) at runtime.</li>
+        <li>Returns a pointer to the allocated memory.</li>
+        <li>Calls the constructor automatically for objects.</li>
+      </ul>
+      <pre><code><span class="kw">int</span> *ptr = <span class="kw">new</span> <span class="kw">int</span>;       <span class="cmt">// allocates memory for one int</span>
+<span class="kw">int</span> *arr = <span class="kw">new</span> <span class="kw">int</span>[<span class="num">10</span>];   <span class="cmt">// allocates array of 10 ints</span></code></pre>
+      <h4 class="subtopic">delete operator</h4>
+      <ul>
+        <li>Frees / deallocates the memory previously allocated using <code>new</code>.</li>
+        <li>Calls the destructor automatically for objects.</li>
+        <li>Prevents memory leaks.</li>
+      </ul>
+      <pre><code><span class="kw">delete</span> ptr;      <span class="cmt">// frees single variable</span>
+<span class="kw">delete</span>[] arr;    <span class="cmt">// frees array</span></code></pre>
+      <div class="note-box">Without <code>delete</code>, the memory remains occupied even after use, causing memory leaks. These operators give the programmer precise control over memory, unlike C's <code>malloc</code>/<code>free</code>.</div>
+
+      <h3 class="topic">Q4. List the operators that can't be overloaded.</h3>
+      <p>In C++, certain operators <strong>cannot</strong> be overloaded:</p>
+      <table>
+        <tr><th>Operator</th><th>Name</th></tr>
+        <tr><td><code>.</code></td><td>Class member access operator</td></tr>
+        <tr><td><code>.*</code></td><td>Pointer to member operator</td></tr>
+        <tr><td><code>::</code></td><td>Scope resolution operator</td></tr>
+        <tr><td><code>?:</code></td><td>Conditional (ternary) operator</td></tr>
+        <tr><td><code>sizeof</code></td><td>Size operator</td></tr>
+        <tr><td><code>typeid</code></td><td>Type identification operator</td></tr>
+        <tr><td><code>static_cast</code>, <code>dynamic_cast</code></td><td>Type casting operators</td></tr>
+      </table>
+      <p>These restrictions exist to preserve the core semantics and stability of the C++ language. The <code>.</code> and <code>.*</code> operators are fundamental to accessing members; overloading them would make the language ambiguous. <code>::</code> is used to resolve scope at compile time and has no object context.</p>
+
+      <h3 class="topic">Q5. Differentiate between Sequential and Random Access Files.</h3>
+      <table>
+        <tr><th>Feature</th><th>Sequential Access</th><th>Random Access</th></tr>
+        <tr><td>Access method</td><td>Records accessed one after another in order</td><td>Any record accessed directly</td></tr>
+        <tr><td>Speed</td><td>Slower for specific records</td><td>Faster for specific records</td></tr>
+        <tr><td>Pointer movement</td><td>Moves forward only</td><td>Can move to any position</td></tr>
+        <tr><td>Use case</td><td>Log files, text files</td><td>Databases, indexed files</td></tr>
+        <tr><td>Functions used</td><td><code>read()</code>, <code>write()</code> sequentially</td><td><code>seekg()</code>, <code>seekp()</code>, <code>tellg()</code>, <code>tellp()</code></td></tr>
+      </table>
+      <pre><code><span class="cmt">// Random access example — jump directly to 3rd record</span>
+ifstream <span class="fn">fin</span>(<span class="str">"data.bin"</span>, ios::binary);
+fin.<span class="fn">seekg</span>(<span class="num">2</span> * <span class="kw">sizeof</span>(record), ios::beg);
+fin.<span class="fn">read</span>((<span class="kw">char</span>*)&amp;r, <span class="kw">sizeof</span>(record));</code></pre>
+    </div>
+
+    <!-- PYQ MODULE I -->
+    <div class="section section-anchor" id="pyq-mod1">
+      <div class="module-badge" style="background:#6b4c9a;">PYQ</div>
+      <h2 class="chapter">Part B — Module I</h2>
+
+      <h3 class="topic">Q1. Explain basic concepts of OOPs. (5 marks)</h3>
+      <p>Object Oriented Programming (OOP) is a programming paradigm that organizes software design around data (objects) rather than functions. The basic concepts are:</p>
+      <ol>
+        <li><strong>Objects:</strong> Objects are the basic runtime entities in OOP. They are instances of a class and represent real-world entities. Each object has its own data and functions.</li>
+        <li><strong>Classes:</strong> A class is a user-defined data type that acts as a blueprint for creating objects. It encapsulates data members (variables) and member functions (methods).</li>
+        <li><strong>Encapsulation:</strong> Wrapping up data and functions into a single unit (class). Data is hidden from the outside world and can only be accessed through member functions — this is called data hiding.</li>
+        <li><strong>Abstraction:</strong> Represents only essential features without including background details. The class hides the internal implementation and exposes only what is necessary.</li>
+        <li><strong>Inheritance:</strong> The mechanism by which one class acquires the properties and behaviors of another class. Promotes code reusability. The original class is called base class; the new class is called derived class.</li>
+        <li><strong>Polymorphism:</strong> "Many forms." An operation can exhibit different behaviors in different contexts. Achieved through function overloading, operator overloading (compile-time), and virtual functions (runtime).</li>
+        <li><strong>Dynamic Binding:</strong> Linking of a function call to the code to be executed at runtime, associated with virtual functions.</li>
+        <li><strong>Message Passing:</strong> Objects communicate with each other by sending messages (calling member functions).</li>
+      </ol>
+
+      <h3 class="topic">Q2. Write a program to check whether a character is a vowel or consonant. (5 marks)</h3>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">char</span> ch;
+    cout &lt;&lt; <span class="str">"Enter a character: "</span>;
+    cin &gt;&gt; ch;
+
+    ch = <span class="fn">tolower</span>(ch);   <span class="cmt">// Convert to lowercase for uniform comparison</span>
+
+    <span class="kw">if</span>(ch &gt;= <span class="str">'a'</span> &amp;&amp; ch &lt;= <span class="str">'z'</span>)
+    {
+        <span class="kw">if</span>(ch == <span class="str">'a'</span> || ch == <span class="str">'e'</span> || ch == <span class="str">'i'</span> ||
+           ch == <span class="str">'o'</span> || ch == <span class="str">'u'</span>)
+        {
+            cout &lt;&lt; ch &lt;&lt; <span class="str">" is a Vowel."</span> &lt;&lt; endl;
+        }
+        <span class="kw">else</span>
+        {
+            cout &lt;&lt; ch &lt;&lt; <span class="str">" is a Consonant."</span> &lt;&lt; endl;
+        }
+    }
+    <span class="kw">else</span>
+    {
+        cout &lt;&lt; <span class="str">"Invalid input! Not an alphabet."</span> &lt;&lt; endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Enter a character: A
+a is a Vowel.
+
+Enter a character: B
+b is a Consonant.
+
+Enter a character: 5
+Invalid input! Not an alphabet.</div>
+      <p>The program reads a character, converts it to lowercase using <code>tolower()</code>, then checks if it matches any of the five vowels (a, e, i, o, u). If matched, it prints "Vowel." If it is any other alphabet, it prints "Consonant." If it is not an alphabet at all, it prints an error message.</p>
+
+      <h3 class="topic">Q3. Write a program to find the factorial of a number. (5 marks)</h3>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">long long</span> <span class="fn">factorial</span>(<span class="kw">int</span> n)   <span class="cmt">// Recursive function</span>
+{
+    <span class="kw">if</span>(n == <span class="num">0</span> || n == <span class="num">1</span>)
+        <span class="kw">return</span> <span class="num">1</span>;
+    <span class="kw">return</span> n * <span class="fn">factorial</span>(n - <span class="num">1</span>);
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n;
+    cout &lt;&lt; <span class="str">"Enter a positive integer: "</span>;
+    cin &gt;&gt; n;
+
+    <span class="kw">if</span>(n &lt; <span class="num">0</span>)
+    {
+        cout &lt;&lt; <span class="str">"Factorial is not defined for negative numbers."</span> &lt;&lt; endl;
+    }
+    <span class="kw">else</span>
+    {
+        cout &lt;&lt; <span class="str">"Factorial of "</span> &lt;&lt; n &lt;&lt; <span class="str">" = "</span> &lt;&lt; <span class="fn">factorial</span>(n) &lt;&lt; endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Enter a positive integer: 6
+Factorial of 6 = 720
+
+Enter a positive integer: 0
+Factorial of 0 = 1</div>
+      <p>Factorial of n is: <code>n! = n × (n-1) × ... × 1</code>. The recursive function calls itself until n reaches 0 or 1 (base case). <code>long long</code> handles large values. Factorial of 0 = 1 by mathematical convention.</p>
+
+      <h3 class="topic">Q4. Difference between Procedural Oriented Programming and Object Oriented Programming. (5 marks)</h3>
+      <table>
+        <tr><th>Feature</th><th>POP</th><th>OOP</th></tr>
+        <tr><td>Basic unit</td><td>Functions / procedures</td><td>Objects</td></tr>
+        <tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr>
+        <tr><td>Data security</td><td>Data is global, insecure</td><td>Data hidden via encapsulation</td></tr>
+        <tr><td>Real-world modeling</td><td>Difficult</td><td>Easy and natural</td></tr>
+        <tr><td>Data and functions</td><td>Separate</td><td>Bound together in class</td></tr>
+        <tr><td>Code reuse</td><td>Limited</td><td>High, through inheritance</td></tr>
+        <tr><td>Maintenance</td><td>Harder for large programs</td><td>Easier, modular structure</td></tr>
+        <tr><td>Examples</td><td>C, Pascal, COBOL, FORTRAN</td><td>C++, Java, Python</td></tr>
+        <tr><td>Access control</td><td>No access specifiers</td><td>public, private, protected</td></tr>
+        <tr><td>Overloading</td><td>Not supported</td><td>Supported</td></tr>
+      </table>
+      <p><strong>In POP:</strong> The problem is broken into a sequence of functions. Data flows freely between functions, making large programs harder to manage and debug.</p>
+      <p><strong>In OOP:</strong> The problem is modeled as interacting objects. Each object controls its own data, making programs more secure, reusable, and scalable.</p>
+    </div>
+
+    <!-- PYQ MODULE II -->
+    <div class="section section-anchor" id="pyq-mod2">
+      <div class="module-badge" style="background:#6b4c9a;">PYQ</div>
+      <h2 class="chapter">Part B — Module II</h2>
+
+      <h3 class="topic">Q1. Student class with default and parameterized constructor. (5 marks)</h3>
+      <p>Write a program to print the names of students by creating a student class. If no name is passed while creating an object, the name should be "unknown", otherwise the name should be equal to the string value passed.</p>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="pp">#include&lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> <span class="cls">Student</span> {
+    string name;
+<span class="kw">public</span>:
+    <span class="cmt">// Default constructor - no argument passed</span>
+    <span class="fn">Student</span>() {
+        name = <span class="str">"unknown"</span>;
+    }
+    <span class="cmt">// Parameterized constructor - name passed</span>
+    <span class="fn">Student</span>(string n) {
+        name = n;
+    }
+    <span class="kw">void</span> <span class="fn">display</span>() {
+        cout &lt;&lt; <span class="str">"Student Name: "</span> &lt;&lt; name &lt;&lt; endl;
+    }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cls">Student</span> s1;               <span class="cmt">// No name passed → "unknown"</span>
+    <span class="cls">Student</span> <span class="fn">s2</span>(<span class="str">"Alice"</span>);     <span class="cmt">// Name passed → "Alice"</span>
+    <span class="cls">Student</span> <span class="fn">s3</span>(<span class="str">"Bob"</span>);       <span class="cmt">// Name passed → "Bob"</span>
+    <span class="cls">Student</span> <span class="fn">s4</span>(<span class="str">"Charlie"</span>);
+
+    s1.<span class="fn">display</span>();
+    s2.<span class="fn">display</span>();
+    s3.<span class="fn">display</span>();
+    s4.<span class="fn">display</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Student Name: unknown
+Student Name: Alice
+Student Name: Bob
+Student Name: Charlie</div>
+      <p>Two constructors are defined — a <strong>default constructor</strong> (no argument) sets <code>name = "unknown"</code>. A <strong>parameterized constructor</strong> accepts a string and assigns it to <code>name</code>. This is an example of <strong>constructor overloading</strong>.</p>
+
+      <h3 class="topic">Q2. Explain friend function in detail. (5 marks)</h3>
+      <p>A <strong>friend function</strong> is a function that is not a member of a class but has access to its private and protected members. It is declared inside the class using the keyword <code>friend</code>.</p>
+
+      <h4 class="subtopic">Characteristics</h4>
+      <ul>
+        <li>Not in the scope of the class in which it is declared.</li>
+        <li>Cannot be called using an object of that class — called like a normal function.</li>
+        <li>Has class objects as its arguments.</li>
+        <li>Can be declared in the public or private section.</li>
+        <li>Not inherited by derived classes.</li>
+        <li>Does not have a <code>this</code> pointer.</li>
+      </ul>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">B</span>;
+<span class="kw">class</span> <span class="cls">A</span> {
+    <span class="kw">int</span> a;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">setA</span>(<span class="kw">int</span> x) { a = x; }
+    <span class="kw">friend void</span> <span class="fn">add</span>(<span class="cls">A</span>, <span class="cls">B</span>);
+};
+<span class="kw">class</span> <span class="cls">B</span> {
+    <span class="kw">int</span> b;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">setB</span>(<span class="kw">int</span> y) { b = y; }
+    <span class="kw">friend void</span> <span class="fn">add</span>(<span class="cls">A</span>, <span class="cls">B</span>);
+};
+
+<span class="kw">void</span> <span class="fn">add</span>(<span class="cls">A</span> obj1, <span class="cls">B</span> obj2)   <span class="cmt">// accesses private members of A and B</span>
+{
+    cout &lt;&lt; <span class="str">"Sum = "</span> &lt;&lt; obj1.a + obj2.b &lt;&lt; endl;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cls">A</span> o1; <span class="cls">B</span> o2;
+    o1.<span class="fn">setA</span>(<span class="num">15</span>);
+    o2.<span class="fn">setB</span>(<span class="num">25</span>);
+    <span class="fn">add</span>(o1, o2);   <span class="cmt">// friend function call — no object needed</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Sum = 40</div>
+      <p>The friend function <code>add()</code> accesses private members of both classes A and B, which would otherwise be inaccessible from outside. This is its key advantage.</p>
+
+      <h3 class="topic">Q3. Explain the different types of constructors with example. (5 marks)</h3>
+      <p>A constructor is a special member function with the same name as the class, automatically invoked when an object is created. It has no return type.</p>
+
+      <h4 class="subtopic">1. Default Constructor</h4>
+      <p>Takes no arguments. Provides default initialization.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">A</span> {
+    <span class="kw">int</span> x;
+<span class="kw">public</span>:
+    <span class="fn">A</span>() { x = <span class="num">0</span>; cout &lt;&lt; <span class="str">"Default: x="</span> &lt;&lt; x; }
+};
+<span class="cls">A</span> obj;   <span class="cmt">// Default constructor called</span></code></pre>
+
+      <h4 class="subtopic">2. Parameterized Constructor</h4>
+      <p>Takes arguments to initialize members with specific values.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">A</span> {
+    <span class="kw">int</span> x;
+<span class="kw">public</span>:
+    <span class="fn">A</span>(<span class="kw">int</span> val) { x = val; cout &lt;&lt; <span class="str">"x="</span> &lt;&lt; x; }
+};
+<span class="cls">A</span> <span class="fn">obj</span>(<span class="num">25</span>);   <span class="cmt">// x = 25</span></code></pre>
+
+      <h4 class="subtopic">3. Copy Constructor</h4>
+      <p>Creates a new object as a copy of an existing object. Takes a const reference to the same class.</p>
+      <pre><code><span class="kw">class</span> <span class="cls">A</span> {
+    <span class="kw">int</span> x;
+<span class="kw">public</span>:
+    <span class="fn">A</span>(<span class="kw">int</span> val) { x = val; }
+    <span class="fn">A</span>(<span class="kw">const</span> <span class="cls">A</span> &amp;obj) {
+        x = obj.x;
+        cout &lt;&lt; <span class="str">"Copy: x="</span> &lt;&lt; x;
+    }
+};
+<span class="cls">A</span> <span class="fn">obj1</span>(<span class="num">10</span>);
+<span class="cls">A</span> <span class="fn">obj2</span>(obj1);   <span class="cmt">// Copy constructor called, obj2.x = 10</span></code></pre>
+
+      <table>
+        <tr><th>Type</th><th>Arguments</th><th>Purpose</th></tr>
+        <tr><td>Default</td><td>None</td><td>Default initialization</td></tr>
+        <tr><td>Parameterized</td><td>One or more</td><td>Custom initialization</td></tr>
+        <tr><td>Copy</td><td>Same class reference</td><td>Clone an existing object</td></tr>
+      </table>
+      <div class="note-box">All constructors have no return type, cannot be inherited, and are invoked automatically at object creation.</div>
+
+      <h3 class="topic">Q4. Predict the output and explain it. (5 marks)</h3>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">A</span> {
+    <span class="kw">int</span> x;
+<span class="kw">public</span>:
+    <span class="fn">A</span>(<span class="kw">int</span> d) { x = d; }
+    ~<span class="fn">A</span>() { cout &lt;&lt; x &lt;&lt; <span class="str">" "</span>; }
+};
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cls">A</span> <span class="fn">a</span>(<span class="num">50</span>), <span class="fn">b</span>(<span class="num">60</span>);
+    <span class="kw">for</span>(<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">10</span>; i++)
+    { <span class="cls">A</span> <span class="fn">y</span>(i); }
+    <span class="cls">A</span> <span class="fn">c</span>(<span class="num">70</span>);
+    <span class="kw">for</span>(<span class="kw">int</span> i = <span class="num">11</span>; i &lt;= <span class="num">20</span>; i++)
+    { <span class="cls">A</span> <span class="fn">z</span>(i); }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Predicted Output</div>
+      <div class="output-box">1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 70 60 50</div>
+
+      <h4 class="subtopic">Step-by-step Explanation</h4>
+      <ol>
+        <li><strong><code>A a(50), b(60)</code></strong> — objects a and b are created with x=50 and x=60. Their destructors will run at the end of main.</li>
+        <li><strong>First for loop (i=1 to 10):</strong> Each iteration creates local object <code>y(i)</code>. Since <code>y</code> is local to the loop block <code>{}</code>, it is destroyed at the end of each iteration. Destructor prints: <strong>1 2 3 4 5 6 7 8 9 10</strong></li>
+        <li><strong><code>A c(70)</code></strong> — object c created with x=70. Destroyed at end of main.</li>
+        <li><strong>Second for loop (i=11 to 20):</strong> Each local object <code>z(i)</code> is destroyed at end of each iteration, printing: <strong>11 12 13 ... 20</strong></li>
+        <li><strong>End of main</strong> — objects destroyed in <strong>reverse order of creation (LIFO)</strong>: c(70), b(60), a(50). Prints: <strong>70 60 50</strong></li>
+      </ol>
+      <div class="imp-box"><strong>Key concept:</strong> Destructors follow <strong>LIFO (Last In, First Out)</strong> order. Local objects are destroyed as soon as they go out of scope.</div>
+    </div>
+
+    <!-- PYQ MODULE III -->
+    <div class="section section-anchor" id="pyq-mod3">
+      <div class="module-badge" style="background:#6b4c9a;">PYQ</div>
+      <h2 class="chapter">Part B — Module III</h2>
+
+      <h3 class="topic">Q1. Unary operators overloaded by means of a member function take no explicit arguments and return no explicit values. Justify with program. (5 marks)</h3>
+      <p>When a unary operator like <code>-</code> is overloaded as a member function, the single operand is the object itself (available via <code>this</code>), so no explicit argument is passed. The function modifies the object in-place, so no explicit return value is needed.</p>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> <span class="cls">Space</span> {
+    <span class="kw">int</span> x, y, z;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">getdata</span>(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span> c) { x=a; y=b; z=c; }
+    <span class="kw">void</span> <span class="fn">display</span>() {
+        cout &lt;&lt; <span class="str">"x="</span> &lt;&lt; x &lt;&lt; <span class="str">" y="</span> &lt;&lt; y &lt;&lt; <span class="str">" z="</span> &lt;&lt; z &lt;&lt; endl;
+    }
+    <span class="kw">void</span> <span class="kw">operator</span>-()   <span class="cmt">// no argument, no return value</span>
+    {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cls">Space</span> s;
+    s.<span class="fn">getdata</span>(<span class="num">10</span>, -<span class="num">20</span>, <span class="num">30</span>);
+    cout &lt;&lt; <span class="str">"Before: "</span>; s.<span class="fn">display</span>();
+    -s;   <span class="cmt">// calls operator-() on object s, no argument needed</span>
+    cout &lt;&lt; <span class="str">"After:  "</span>; s.<span class="fn">display</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Before: x=10 y=-20 z=30
+After:  x=-10 y=20 z=-30</div>
+      <p><strong>Justification:</strong> <code>operator-()</code> takes <strong>no explicit argument</strong> because the object <code>s</code> itself is the operand, implicitly available via <code>this</code> pointer. It returns <strong>no explicit value</strong> because the object is modified directly in-place. The statement <code>-s</code> internally calls <code>s.operator-()</code> with <code>this</code> pointing to <code>s</code>. This proves the statement.</p>
+
+      <h3 class="topic">Q2. Explain types of Inheritance with an example. (5 marks)</h3>
+      <p>Inheritance is the mechanism by which a derived class acquires properties and behaviors of a base class.</p>
+
+      <h4 class="subtopic">1. Single Inheritance</h4>
+      <pre><code><span class="kw">class</span> <span class="cls">Animal</span> { <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">eat</span>() { cout &lt;&lt; <span class="str">"Eating"</span>; } };
+<span class="kw">class</span> <span class="cls">Dog</span>: <span class="kw">public</span> <span class="cls">Animal</span> { <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">bark</span>() { cout &lt;&lt; <span class="str">"Bark"</span>; } };</code></pre>
+
+      <h4 class="subtopic">2. Multiple Inheritance</h4>
+      <pre><code><span class="kw">class</span> <span class="cls">A</span> { }; <span class="kw">class</span> <span class="cls">B</span> { };
+<span class="kw">class</span> <span class="cls">C</span>: <span class="kw">public</span> <span class="cls">A</span>, <span class="kw">public</span> <span class="cls">B</span> { };   <span class="cmt">// C inherits both A and B</span></code></pre>
+
+      <h4 class="subtopic">3. Multilevel Inheritance</h4>
+      <pre><code><span class="kw">class</span> <span class="cls">A</span> { }; <span class="kw">class</span> <span class="cls">B</span>: <span class="kw">public</span> <span class="cls">A</span> { }; <span class="kw">class</span> <span class="cls">C</span>: <span class="kw">public</span> <span class="cls">B</span> { };
+<span class="cmt">// Chain: A → B → C</span></code></pre>
+
+      <h4 class="subtopic">4. Hierarchical Inheritance</h4>
+      <pre><code><span class="kw">class</span> <span class="cls">Vehicle</span> { };
+<span class="kw">class</span> <span class="cls">Car</span>: <span class="kw">public</span> <span class="cls">Vehicle</span> { };
+<span class="kw">class</span> <span class="cls">Bike</span>: <span class="kw">public</span> <span class="cls">Vehicle</span> { };
+<span class="kw">class</span> <span class="cls">Truck</span>: <span class="kw">public</span> <span class="cls">Vehicle</span> { };   <span class="cmt">// All derived from Vehicle</span></code></pre>
+
+      <h4 class="subtopic">5. Hybrid Inheritance</h4>
+      <pre><code><span class="kw">class</span> <span class="cls">A</span> { }; <span class="kw">class</span> <span class="cls">B</span>: <span class="kw">public</span> <span class="cls">A</span> { }; <span class="kw">class</span> <span class="cls">C</span>: <span class="kw">public</span> <span class="cls">A</span> { };
+<span class="kw">class</span> <span class="cls">D</span>: <span class="kw">public</span> <span class="cls">B</span>, <span class="kw">public</span> <span class="cls">C</span> { };   <span class="cmt">// Combination of hierarchical + multiple</span></code></pre>
+
+      <h4 class="subtopic">Complete Example — Multilevel Inheritance</h4>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+<span class="kw">class</span> <span class="cls">Student</span> {
+<span class="kw">protected</span>: <span class="kw">int</span> roll;
+<span class="kw">public</span>: <span class="kw">void</span> <span class="fn">getRoll</span>(<span class="kw">int</span> r) { roll = r; }
+};
+<span class="kw">class</span> <span class="cls">Test</span>: <span class="kw">public</span> <span class="cls">Student</span> {
+<span class="kw">protected</span>: <span class="kw">float</span> marks;
+<span class="kw">public</span>: <span class="kw">void</span> <span class="fn">getMarks</span>(<span class="kw">float</span> m) { marks = m; }
+};
+<span class="kw">class</span> <span class="cls">Result</span>: <span class="kw">public</span> <span class="cls">Test</span> {
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">display</span>() {
+        cout &lt;&lt; <span class="str">"Roll: "</span> &lt;&lt; roll &lt;&lt; <span class="str">" Marks: "</span> &lt;&lt; marks &lt;&lt; endl;
+    }
+};
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cls">Result</span> r;
+    r.<span class="fn">getRoll</span>(<span class="num">101</span>);
+    r.<span class="fn">getMarks</span>(<span class="num">95.5</span>);
+    r.<span class="fn">display</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Roll: 101 Marks: 95.5</div>
+
+      <h3 class="topic">Q3. Identify the inheritance and write a program exhibiting it. (5 marks)</h3>
+      <p>From the diagram: A and B are two separate base classes both pointing to C. This is <strong>Multiple Inheritance</strong> — C inherits from both A and B.</p>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> <span class="cls">A</span> {
+<span class="kw">protected</span>: <span class="kw">int</span> a;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">setA</span>(<span class="kw">int</span> x) { a = x; }
+    <span class="kw">void</span> <span class="fn">showA</span>() { cout &lt;&lt; <span class="str">"Class A: a = "</span> &lt;&lt; a &lt;&lt; endl; }
+};
+
+<span class="kw">class</span> <span class="cls">B</span> {
+<span class="kw">protected</span>: <span class="kw">int</span> b;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">setB</span>(<span class="kw">int</span> y) { b = y; }
+    <span class="kw">void</span> <span class="fn">showB</span>() { cout &lt;&lt; <span class="str">"Class B: b = "</span> &lt;&lt; b &lt;&lt; endl; }
+};
+
+<span class="kw">class</span> <span class="cls">C</span>: <span class="kw">public</span> <span class="cls">A</span>, <span class="kw">public</span> <span class="cls">B</span>   <span class="cmt">// Multiple Inheritance</span>
+{
+    <span class="kw">int</span> c;
+<span class="kw">public</span>:
+    <span class="kw">void</span> <span class="fn">compute</span>() { c = a * b; }
+    <span class="kw">void</span> <span class="fn">showC</span>() { cout &lt;&lt; <span class="str">"Class C: c = a * b = "</span> &lt;&lt; c &lt;&lt; endl; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cls">C</span> obj;
+    obj.<span class="fn">setA</span>(<span class="num">5</span>);
+    obj.<span class="fn">setB</span>(<span class="num">10</span>);
+    obj.<span class="fn">compute</span>();
+    obj.<span class="fn">showA</span>();
+    obj.<span class="fn">showB</span>();
+    obj.<span class="fn">showC</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Class A: a = 5
+Class B: b = 10
+Class C: c = a * b = 50</div>
+
+      <h3 class="topic">Q4. Time to Minute class conversion. (5 marks)</h3>
+      <p>We have two classes <code>Time</code> and <code>Minute</code>. Convert a Time object to Minute using a <strong>conversion constructor</strong> in the destination class.</p>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> <span class="cls">Time</span> {
+    <span class="kw">int</span> hours, minutes;
+<span class="kw">public</span>:
+    <span class="fn">Time</span>(<span class="kw">int</span> h, <span class="kw">int</span> m) { hours = h; minutes = m; }
+    <span class="kw">int</span> <span class="fn">getHours</span>()   { <span class="kw">return</span> hours; }
+    <span class="kw">int</span> <span class="fn">getMinutes</span>() { <span class="kw">return</span> minutes; }
+    <span class="kw">void</span> <span class="fn">display</span>() {
+        cout &lt;&lt; <span class="str">"Time: "</span> &lt;&lt; hours &lt;&lt; <span class="str">" hrs "</span> &lt;&lt; minutes &lt;&lt; <span class="str">" mins"</span> &lt;&lt; endl;
+    }
+};
+
+<span class="kw">class</span> <span class="cls">Minute</span> {
+    <span class="kw">int</span> totalMinutes;
+<span class="kw">public</span>:
+    <span class="fn">Minute</span>() { totalMinutes = <span class="num">0</span>; }
+    <span class="cmt">// Conversion constructor: converts Time object to Minute</span>
+    <span class="fn">Minute</span>(<span class="cls">Time</span> t) {
+        totalMinutes = t.<span class="fn">getHours</span>() * <span class="num">60</span> + t.<span class="fn">getMinutes</span>();
+    }
+    <span class="kw">void</span> <span class="fn">display</span>() {
+        cout &lt;&lt; <span class="str">"Total Minutes: "</span> &lt;&lt; totalMinutes &lt;&lt; endl;
+    }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cls">Time</span> <span class="fn">t1</span>(<span class="num">2</span>, <span class="num">30</span>);
+    t1.<span class="fn">display</span>();
+    <span class="cls">Minute</span> m1 = t1;   <span class="cmt">// implicit class-to-class conversion</span>
+    m1.<span class="fn">display</span>();
+
+    <span class="cls">Time</span> <span class="fn">t2</span>(<span class="num">1</span>, <span class="num">45</span>);
+    t2.<span class="fn">display</span>();
+    <span class="cls">Minute</span> <span class="fn">m2</span>(t2);    <span class="cmt">// explicit conversion</span>
+    m2.<span class="fn">display</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Time: 2 hrs 30 mins
+Total Minutes: 150
+Time: 1 hrs 45 mins
+Total Minutes: 105</div>
+      <p>The <code>Minute</code> class has a <strong>conversion constructor</strong> <code>Minute(Time t)</code> that converts a Time object to total minutes using <code>hours × 60 + minutes</code>. When <code>Minute m1 = t1</code> is written, C++ automatically invokes this constructor — this is <strong>class-to-class type conversion</strong>.</p>
+    </div>
+
+    <!-- PYQ MODULE IV -->
+    <div class="section section-anchor" id="pyq-mod4">
+      <div class="module-badge" style="background:#6b4c9a;">PYQ</div>
+      <h2 class="chapter">Part B — Module IV</h2>
+
+      <h3 class="topic">Q1. What is the advantage of virtual functions? Explain with a suitable program. (5 marks)</h3>
+      <p>A <strong>virtual function</strong> is declared with the <code>virtual</code> keyword in the base class. It enables <strong>runtime polymorphism</strong> — the correct derived class function is called based on the actual object type at runtime, not the pointer type.</p>
+
+      <h4 class="subtopic">Advantages</h4>
+      <ul>
+        <li>Enables runtime (dynamic) polymorphism.</li>
+        <li>Base class pointer can invoke derived class functions.</li>
+        <li>Code is flexible and easily extensible.</li>
+        <li>Supports the Open/Closed principle — open for extension, closed for modification.</li>
+        <li>Essential for implementing abstract classes.</li>
+      </ul>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">class</span> <span class="cls">Shape</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual void</span> <span class="fn">area</span>() { cout &lt;&lt; <span class="str">"Area of Shape"</span> &lt;&lt; endl; }
+    <span class="kw">virtual void</span> <span class="fn">draw</span>() { cout &lt;&lt; <span class="str">"Drawing Shape"</span> &lt;&lt; endl; }
+};
+
+<span class="kw">class</span> <span class="cls">Circle</span>: <span class="kw">public</span> <span class="cls">Shape</span> {
+    <span class="kw">float</span> r;
+<span class="kw">public</span>:
+    <span class="fn">Circle</span>(<span class="kw">float</span> x) { r = x; }
+    <span class="kw">void</span> <span class="fn">area</span>() { cout &lt;&lt; <span class="str">"Area of Circle = "</span> &lt;&lt; <span class="num">3.14</span> * r * r &lt;&lt; endl; }
+    <span class="kw">void</span> <span class="fn">draw</span>() { cout &lt;&lt; <span class="str">"Drawing Circle"</span> &lt;&lt; endl; }
+};
+
+<span class="kw">class</span> <span class="cls">Rectangle</span>: <span class="kw">public</span> <span class="cls">Shape</span> {
+    <span class="kw">float</span> l, b;
+<span class="kw">public</span>:
+    <span class="fn">Rectangle</span>(<span class="kw">float</span> x, <span class="kw">float</span> y) { l = x; b = y; }
+    <span class="kw">void</span> <span class="fn">area</span>() { cout &lt;&lt; <span class="str">"Area of Rectangle = "</span> &lt;&lt; l * b &lt;&lt; endl; }
+    <span class="kw">void</span> <span class="fn">draw</span>() { cout &lt;&lt; <span class="str">"Drawing Rectangle"</span> &lt;&lt; endl; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cls">Shape</span> *ptr;
+
+    <span class="cls">Circle</span> <span class="fn">c</span>(<span class="num">7.0</span>);
+    <span class="cls">Rectangle</span> <span class="fn">r</span>(<span class="num">4.0</span>, <span class="num">5.0</span>);
+
+    ptr = &amp;c;
+    ptr-&gt;<span class="fn">area</span>();    <span class="cmt">// calls Circle's area()</span>
+    ptr-&gt;<span class="fn">draw</span>();    <span class="cmt">// calls Circle's draw()</span>
+
+    ptr = &amp;r;
+    ptr-&gt;<span class="fn">area</span>();    <span class="cmt">// calls Rectangle's area()</span>
+    ptr-&gt;<span class="fn">draw</span>();    <span class="cmt">// calls Rectangle's draw()</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Area of Circle = 153.86
+Drawing Circle
+Area of Rectangle = 20
+Drawing Rectangle</div>
+      <div class="imp-box">Without <code>virtual</code>, all calls would invoke Shape's functions (static binding). With <code>virtual</code>, the correct derived version is called at runtime — this is the core advantage.</div>
+
+      <h3 class="topic">Q2. Write a C++ program to create a new text file and write some text into it. (5 marks)</h3>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="pp">#include&lt;fstream&gt;</span>
+<span class="pp">#include&lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="cmt">// Step 1: Create and open file for writing</span>
+    ofstream <span class="fn">outfile</span>(<span class="str">"notes.txt"</span>);
+
+    <span class="kw">if</span>(!outfile) {
+        cout &lt;&lt; <span class="str">"Error: Cannot create file!"</span> &lt;&lt; endl;
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+
+    <span class="cmt">// Step 2: Write text into the file</span>
+    outfile &lt;&lt; <span class="str">"This is my first text file in C++."</span> &lt;&lt; endl;
+    outfile &lt;&lt; <span class="str">"File handling is done using fstream library."</span> &lt;&lt; endl;
+    outfile &lt;&lt; <span class="str">"ofstream is used to write to files."</span> &lt;&lt; endl;
+    outfile &lt;&lt; <span class="str">"ifstream is used to read from files."</span> &lt;&lt; endl;
+    outfile &lt;&lt; <span class="str">"fstream supports both read and write."</span> &lt;&lt; endl;
+
+    outfile.<span class="fn">close</span>();   <span class="cmt">// Step 3: Close the file</span>
+    cout &lt;&lt; <span class="str">"File created and data written successfully!"</span> &lt;&lt; endl;
+
+    <span class="cmt">// Step 4: Read and display file contents</span>
+    ifstream <span class="fn">infile</span>(<span class="str">"notes.txt"</span>);
+    string line;
+    cout &lt;&lt; <span class="str">"\n--- File Contents ---"</span> &lt;&lt; endl;
+    <span class="kw">while</span>(<span class="fn">getline</span>(infile, line)) {
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+    infile.<span class="fn">close</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">File created and data written successfully!
+
+--- File Contents ---
+This is my first text file in C++.
+File handling is done using fstream library.
+ofstream is used to write to files.
+ifstream is used to read from files.
+fstream supports both read and write.</div>
+      <p><code>ofstream</code> creates/opens the file for output (writing). <code>&lt;&lt;</code> operator writes text line by line. <code>close()</code> saves and closes the file. <code>ifstream</code> opens the same file for reading. <code>getline()</code> reads line by line until EOF.</p>
+
+      <h3 class="topic">Q3. Explain the types of templates used in C++. (5 marks)</h3>
+      <p>Templates allow writing <strong>generic programs</strong> where the data type is a parameter. The compiler generates the appropriate code for each type used.</p>
+
+      <h4 class="subtopic">1. Function Templates</h4>
+      <p>A function that works with any data type.</p>
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">template</span>&lt;<span class="kw">class</span> T&gt;
+T <span class="fn">findMax</span>(T a, T b) {
+    <span class="kw">return</span> (a &gt; b) ? a : b;
+}
+
+<span class="kw">template</span>&lt;<span class="kw">class</span> T&gt;
+<span class="kw">void</span> <span class="fn">swapValues</span>(T &amp;a, T &amp;b) {
+    T temp = a; a = b; b = temp;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    cout &lt;&lt; <span class="fn">findMax</span>(<span class="num">10</span>, <span class="num">20</span>) &lt;&lt; endl;       <span class="cmt">// int: 20</span>
+    cout &lt;&lt; <span class="fn">findMax</span>(<span class="num">3.5</span>, <span class="num">2.1</span>) &lt;&lt; endl;    <span class="cmt">// double: 3.5</span>
+    cout &lt;&lt; <span class="fn">findMax</span>(<span class="str">'A'</span>, <span class="str">'Z'</span>) &lt;&lt; endl;    <span class="cmt">// char: Z</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h4 class="subtopic">2. Class Templates</h4>
+      <p>A class definition that works with any data type.</p>
+      <pre><code><span class="kw">template</span>&lt;<span class="kw">class</span> T&gt;
+<span class="kw">class</span> <span class="cls">Stack</span> {
+    T arr[<span class="num">100</span>];
+    <span class="kw">int</span> top;
+<span class="kw">public</span>:
+    <span class="fn">Stack</span>() { top = -<span class="num">1</span>; }
+    <span class="kw">void</span> <span class="fn">push</span>(T val) { arr[++top] = val; }
+    T <span class="fn">pop</span>() { <span class="kw">return</span> arr[top--]; }
+    <span class="kw">bool</span> <span class="fn">isEmpty</span>() { <span class="kw">return</span> top == -<span class="num">1</span>; }
+};
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    Stack&lt;<span class="kw">int</span>&gt; s1;      <span class="cmt">// integer stack</span>
+    Stack&lt;<span class="kw">float</span>&gt; s2;    <span class="cmt">// float stack</span>
+    Stack&lt;<span class="kw">char</span>&gt; s3;     <span class="cmt">// character stack</span>
+
+    s1.<span class="fn">push</span>(<span class="num">10</span>); s1.<span class="fn">push</span>(<span class="num">20</span>);
+    cout &lt;&lt; s1.<span class="fn">pop</span>() &lt;&lt; endl;   <span class="cmt">// 20</span>
+    s2.<span class="fn">push</span>(<span class="num">3.14</span>);
+    cout &lt;&lt; s2.<span class="fn">pop</span>() &lt;&lt; endl;   <span class="cmt">// 3.14</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+      <h4 class="subtopic">Advantages of Templates</h4>
+      <ul>
+        <li>Code reusability — one definition for all types.</li>
+        <li>Type safety — errors detected at compile time.</li>
+        <li>No code duplication.</li>
+        <li>Foundation of C++ STL (Standard Template Library).</li>
+      </ul>
+
+      <h3 class="topic">Q4. Explain under what circumstance the following statements would be used. Write sample code. (5 marks)</h3>
+
+      <h4 class="subtopic">a) throw</h4>
+      <p><code>throw</code> is used in <strong>exception handling</strong> to signal that an error or exceptional condition has occurred during program execution. When a <code>throw</code> statement is encountered, execution of the current function stops and control is transferred to the nearest matching <code>catch</code> block.</p>
+
+      <p><strong>Circumstances to use throw:</strong> division by zero, invalid array index, file not found, insufficient memory, invalid user input.</p>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">float</span> <span class="fn">divide</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+    <span class="kw">if</span>(b == <span class="num">0</span>)
+        <span class="kw">throw</span> <span class="str">"Division by zero error!"</span>;   <span class="cmt">// throw an exception</span>
+    <span class="kw">return</span> (<span class="kw">float</span>)a / b;
+}
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">try</span> {
+        cout &lt;&lt; <span class="fn">divide</span>(<span class="num">10</span>, <span class="num">2</span>) &lt;&lt; endl;
+        cout &lt;&lt; <span class="fn">divide</span>(<span class="num">5</span>, <span class="num">0</span>) &lt;&lt; endl;    <span class="cmt">// triggers throw</span>
+    }
+    <span class="kw">catch</span>(<span class="kw">const</span> <span class="kw">char</span>* msg) {
+        cout &lt;&lt; <span class="str">"Exception: "</span> &lt;&lt; msg &lt;&lt; endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">5
+Exception: Division by zero error!</div>
+
+      <h4 class="subtopic">b) catch(...)</h4>
+      <p><code>catch(...)</code> is a <strong>catch-all handler</strong> that catches any type of exception, regardless of the type thrown. The <code>...</code> (ellipsis) matches any exception type.</p>
+
+      <p><strong>Circumstances to use catch(...):</strong> when you don't know what type of exception might be thrown; as a last-resort handler after specific catch blocks; to prevent the program from terminating unexpectedly.</p>
+
+      <pre><code><span class="pp">#include&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">void</span> <span class="fn">riskyFunction</span>(<span class="kw">int</span> x) {
+    <span class="kw">if</span>(x == <span class="num">1</span>) <span class="kw">throw</span> <span class="num">100</span>;             <span class="cmt">// throws int</span>
+    <span class="kw">if</span>(x == <span class="num">2</span>) <span class="kw">throw</span> <span class="str">"File error"</span>;    <span class="cmt">// throws string</span>
+    <span class="kw">if</span>(x == <span class="num">3</span>) <span class="kw">throw</span> <span class="num">3.14</span>;            <span class="cmt">// throws double</span>
+    cout &lt;&lt; <span class="str">"No exception for "</span> &lt;&lt; x &lt;&lt; endl;
+}
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">for</span>(<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">4</span>; i++) {
+        <span class="kw">try</span> {
+            <span class="fn">riskyFunction</span>(i);
+        }
+        <span class="kw">catch</span>(<span class="kw">int</span> e) {
+            cout &lt;&lt; <span class="str">"Int exception: "</span> &lt;&lt; e &lt;&lt; endl;
+        }
+        <span class="kw">catch</span>(<span class="kw">const</span> <span class="kw">char</span>* e) {
+            cout &lt;&lt; <span class="str">"String exception: "</span> &lt;&lt; e &lt;&lt; endl;
+        }
+        <span class="kw">catch</span>(...) {   <span class="cmt">// catches double and any unknown type</span>
+            cout &lt;&lt; <span class="str">"Unknown exception caught!"</span> &lt;&lt; endl;
+        }
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+      <div class="output-label">Output</div>
+      <div class="output-box">Int exception: 100
+String exception: File error
+Unknown exception caught!
+No exception for 4</div>
+      <div class="note-box"><code>catch(...)</code> always goes <strong>last</strong> in the chain. It acts as a safety net ensuring no exception escapes unhandled, making programs more robust and preventing abnormal termination.</div>
     </div>
 
   </div><!-- end content-wrap -->
