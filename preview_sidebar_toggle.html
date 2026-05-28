@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Cyber Physical Systems — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --sidebar-bg: #1c1e26;
+  --border: #e8e6e0;
+  --border-strong: #d4d0c8;
+  --text: #1a1a18;
+  --text-secondary: #4a4a46;
+  --text-muted: #8a8880;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent-mid: #bfdbfe;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --red: #dc2626;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --code-bg: #f4f3ef;
+  --code-border: #e0ddd5;
+  --sidebar-text: #c9cbd4;
+  --sidebar-muted: #6b6e7a;
+  --sidebar-active: #60a5fa;
+  --sidebar-hover: rgba(255,255,255,0.06);
+  --c1: #2563eb;
+  --c2: #7c3aed;
+  --c3: #d97706;
+  --c4: #16a34a;
+  --c5: #db2777;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0;
+  width: 256px;
+  background: var(--sidebar-bg);
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+#sidebar::-webkit-scrollbar { width: 3px; }
+#sidebar::-webkit-scrollbar-thumb { background: #333540; }
+
+.sb-header {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.sb-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--sidebar-active);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+.sb-title {
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  color: #e8eaf0;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.sb-section { padding: 6px 0; }
+.sb-group {
+  padding: 14px 20px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--sidebar-muted);
+  font-family: 'DM Sans', sans-serif;
+}
+.sb-link {
+  display: block;
+  padding: 5px 20px 5px 32px;
+  font-size: 13px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1.5;
+  border-left: 2px solid transparent;
+}
+.sb-link:hover { background: var(--sidebar-hover); color: #fff; }
+.sb-link.active { color: var(--sidebar-active); border-left-color: var(--sidebar-active); background: rgba(96,165,250,0.07); }
+.sb-link.chapter {
+  padding-left: 20px;
+  font-weight: 600;
+  color: #dde0ea;
+  font-size: 13px;
+}
+.sb-link.chapter:hover { color: #fff; }
+
+/* ── MAIN ── */
+#main {
+  margin-left: 256px;
+  width: calc(100% - 256px);
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 64px 52px;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.hero h1 em { color: var(--accent); font-style: italic; }
+.hero-sub {
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.65;
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+.hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ── TOC ── */
+.toc-section {
+  padding: 40px 64px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.toc-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.toc-card {
+  display: block;
+  text-decoration: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  border-top: 3px solid var(--tc);
+}
+.toc-card:hover { border-color: var(--tc); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.toc-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--tc);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.toc-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+.toc-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* ── CONTENT ── */
+.content {
+  max-width: 100%;
+  width: 100%;
+  padding: 56px 64px 72px;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+/* ── CHAPTER HEADER ── */
+.ch-header {
+  padding-bottom: 36px;
+  margin-bottom: 48px;
+  border-bottom: 2px solid var(--border);
+}
+.ch-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cc, var(--accent));
+  margin-bottom: 12px;
+}
+.ch-title {
+  font-family: 'Lora', serif;
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.ch-intro {
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 640px;
+}
+
+/* ── TYPOGRAPHY ── */
+h2 {
+  font-family: 'Lora', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 48px 0 14px;
+  line-height: 1.3;
+  scroll-margin-top: 20px;
+}
+h2:first-child { margin-top: 0; }
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 32px 0 10px;
+  line-height: 1.4;
+}
+h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 24px 0 8px;
+}
+p { color: var(--text-secondary); margin-bottom: 14px; font-size: 15.5px; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--text); font-weight: 600; }
+em { font-style: italic; }
+a { color: var(--accent); text-decoration: none; }
+
+ul, ol { padding-left: 22px; margin: 10px 0 16px; }
+li { color: var(--text-secondary); margin-bottom: 6px; font-size: 15.5px; line-height: 1.65; }
+li::marker { color: var(--accent); }
+
+/* ── DEFINITION BOX ── */
+.def {
+  background: var(--accent-light);
+  border: 1px solid var(--accent-mid);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 18px 22px;
+  margin: 20px 0;
+}
+.def-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.def p { color: var(--text); font-size: 15.5px; }
+
+/* ── CALLOUTS ── */
+.callout {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 8px;
+  margin: 18px 0;
+  border: 1px solid;
+}
+.callout-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+.callout-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.callout-body { font-size: 14px; line-height: 1.6; }
+.callout.info { background: var(--accent-light); border-color: var(--accent-mid); }
+.callout.info .callout-title { color: var(--accent); }
+.callout.info .callout-body { color: #1e40af; }
+.callout.tip { background: var(--green-light); border-color: #bbf7d0; }
+.callout.tip .callout-title { color: var(--green); }
+.callout.tip .callout-body { color: #166534; }
+.callout.warn { background: var(--amber-light); border-color: #fde68a; }
+.callout.warn .callout-title { color: var(--amber); }
+.callout.warn .callout-body { color: #92400e; }
+.callout.purple { background: var(--purple-light); border-color: #ddd6fe; }
+.callout.purple .callout-title { color: var(--purple); }
+.callout.purple .callout-body { color: #4c1d95; }
+
+/* ── TABLES ── */
+.table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  background: #f4f3ef;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-strong);
+}
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  vertical-align: top;
+  line-height: 1.55;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #faf9f6; }
+code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; color: var(--text); }
+
+/* ── CODE BLOCKS ── */
+.code-card {
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  margin: 20px 0;
+  overflow: hidden;
+  background: var(--surface);
+}
+.code-header {
+  padding: 10px 16px;
+  background: #f4f3ef;
+  border-bottom: 1px solid var(--code-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.code-dots { display: flex; gap: 5px; }
+.code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.code-dots span:nth-child(1) { background: #ff5f57; }
+.code-dots span:nth-child(2) { background: #febc2e; }
+.code-dots span:nth-child(3) { background: #28c840; }
+.code-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+.code-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+pre {
+  padding: 20px 20px;
+  overflow-x: auto;
+  background: #fefefe;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0;
+}
+pre code { background: none; padding: 0; font-size: 13px; }
+.code-desc {
+  padding: 12px 16px;
+  background: #f9f8f5;
+  border-top: 1px solid var(--code-border);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.kw { color: #7c3aed; font-weight: 500; }
+.fn { color: #2563eb; }
+.num { color: #d97706; }
+.str { color: #16a34a; }
+.cmt { color: #9ca3af; font-style: italic; }
+.type { color: #db2777; }
+
+/* ── COMPARE GRID ── */
+.cmp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.cmp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+.cmp-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.cmp-card ul { padding-left: 16px; margin: 0; }
+.cmp-card li { font-size: 13px; margin-bottom: 4px; line-height: 1.55; }
+
+/* ── ARCH LAYERS ── */
+.layers { margin: 16px 0; display: flex; flex-direction: column; gap: 4px; }
+.layer { display: flex; align-items: stretch; gap: 10px; }
+.layer-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.layer-body {
+  flex: 1;
+  padding: 13px 16px;
+  border-radius: 7px;
+  border: 1px solid;
+}
+.layer-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.layer-desc { font-size: 13px; line-height: 1.55; margin: 0; }
+
+/* ── HIGHLIGHT BOXES ── */
+.hbox {
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 16px 0;
+  border: 1px solid;
+}
+.hbox.blue { background: var(--accent-light); border-color: var(--accent-mid); }
+.hbox.blue p { color: #1e40af; }
+.hbox.purple { background: var(--purple-light); border-color: #ddd6fe; }
+.hbox.purple p { color: #4c1d95; }
+.hbox.amber { background: var(--amber-light); border-color: #fde68a; }
+.hbox.amber p { color: #92400e; }
+.hbox pre { background: rgba(255,255,255,0.6); border: none; padding: 8px 0; margin: 8px 0 0; border-radius: 0; }
+
+/* ── Q&A ── */
+.qa {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 14px 0;
+  overflow: hidden;
+}
+.qa-q {
+  padding: 14px 18px;
+  background: #f9f8f5;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--text);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.qa-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--accent);
+  color: white;
+  border-radius: 4px;
+  padding: 2px 7px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.qa-a {
+  padding: 16px 18px;
+  background: var(--surface);
+}
+.qa-a p { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 10px; }
+.qa-a ul { margin: 8px 0; }
+.qa-a li { font-size: 14.5px; }
+
+/* ── FORMULA ── */
+.formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  background: #f4f3ef;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 14px 20px;
+  text-align: center;
+  color: var(--text);
+  margin: 16px 0;
+  letter-spacing: 1px;
+}
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.3px;
+}
+.badge.blue { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-mid); }
+.badge.amber { background: var(--amber-light); color: var(--amber); border: 1px solid #fde68a; }
+.badge.purple { background: var(--purple-light); color: var(--purple); border: 1px solid #ddd6fe; }
+.badge.green { background: var(--green-light); color: var(--green); border: 1px solid #bbf7d0; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border); margin: 48px 0; }
+
+
+/* ── OVERFLOW FIXES ── */
+.table-wrap,
+.code-card,
+.qa,
+pre,
+table {
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.qa-q,
+.qa-a,
+.callout,
+.def,
+.hbox {
+  min-width: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+img,
+iframe,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── FOOTER ── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 64px;
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+/* ── DESKTOP SIDEBAR TOGGLE ── */
+#desktop-toggle {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 300;
+  background: var(--sidebar-bg);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+body.sidebar-hidden #sidebar {
+  transform: translateX(-100%);
+}
+
+body.sidebar-hidden #main {
+  margin-left: 0;
+  width: 100%;
+}
+
+body.sidebar-hidden #desktop-toggle {
+  left: 14px;
+}
+
+#sidebar {
+  transition: transform 0.25s ease;
+}
+
+#main {
+  transition: margin-left 0.25s ease, width 0.25s ease;
+}
+
+
+/* ── MOBILE MENU ── */
+#menu-btn {
+  display: none;
+  position: fixed;
+  top: 14px; left: 14px;
+  z-index: 200;
+  background: var(--sidebar-bg);
+  border: none;
+  border-radius: 7px;
+  padding: 9px 13px;
+  color: #e8eaf0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* ── SCROLL MARGIN ── */
+[id] { scroll-margin-top: 20px; }
+
+
+/* ── DESKTOP QUICK REF FIX ── */
+#quick-ref {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#quick-ref .qa,
+#quick-ref .table-wrap,
+#quick-ref .hbox,
+#quick-ref .formula,
+#quick-ref pre,
+#quick-ref table {
+  max-width: 100%;
+  width: 100%;
+  overflow-x: auto;
+}
+
+#quick-ref .qa-q,
+#quick-ref .qa-a,
+#quick-ref p,
+#quick-ref li {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+#main {
+  margin-left: 256px;
+  width: calc(100vw - 256px);
+  overflow-x: hidden;
+}
+
+.content {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+}
+
+@media (min-width: 861px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .content {
+    padding-right: 40px;
+  }
+}
+
+
+@media (max-width: 860px) {
+  #sidebar { transform: translateX(-100%); transition: transform 0.25s; max-width: 85vw; }
+  #sidebar.open { transform: none; }
+  #main { margin-left: 0; }
+  .content, .hero, .toc-section { padding-left: 20px; padding-right: 20px; }
+  .footer { padding-left: 20px; padding-right: 20px; }
+  #menu-btn { display: block; }
+}
+</style>
+</head>
+<body>
+
+<button id="desktop-toggle" onclick="document.body.classList.toggle('sidebar-hidden')">
+☰ Menu
+</button>
+
+<button id="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<nav id="sidebar">
+  <div class="sb-header">
+    <div class="sb-code">CS 23-200-0205B</div>
+    <div class="sb-title">Intro to Cyber Physical Systems</div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-group">Module 1</div>
+    <a class="sb-link chapter" href="#ch1">CPS &amp; IoT Fundamentals</a>
+    <a class="sb-link" href="#cps-intro">What is CPS?</a>
+    <a class="sb-link" href="#cps-architecture">Architecture</a>
+    <a class="sb-link" href="#cps-features">Key Features</a>
+    <a class="sb-link" href="#iot-intro">Internet of Things</a>
+    <a class="sb-link" href="#sensors-actuators">Sensors &amp; Actuators</a>
+    <a class="sb-link" href="#iot-stack">IoT Stack</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-group">Module 2</div>
+    <a class="sb-link chapter" href="#ch2">Arduino Programming</a>
+    <a class="sb-link" href="#arduino-intro">What is Arduino?</a>
+    <a class="sb-link" href="#arduino-structure">Program Structure</a>
+    <a class="sb-link" href="#data-types">Data Types</a>
+    <a class="sb-link" href="#control-flow">Control Flow</a>
+    <a class="sb-link" href="#functions">Functions &amp; Arrays</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-group">Module 3</div>
+    <a class="sb-link chapter" href="#ch3">Arduino in Detail</a>
+    <a class="sb-link" href="#io-functions">I/O Functions</a>
+    <a class="sb-link" href="#pwm">PWM &amp; Analog</a>
+    <a class="sb-link" href="#communication">Communication</a>
+    <a class="sb-link" href="#interfacing">Interfacing</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-group">Module 4</div>
+    <a class="sb-link chapter" href="#ch4">NodeMCU / ESP32</a>
+    <a class="sb-link" href="#nodemcu-intro">NodeMCU Basics</a>
+    <a class="sb-link" href="#wifi-connect">WiFi Connection</a>
+    <a class="sb-link" href="#mqtt">MQTT Protocol</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-group">Lab Programs</div>
+    <a class="sb-link chapter" href="#ch5">Arduino Programs</a>
+    <a class="sb-link" href="#prog1">LED Blinking</a>
+    <a class="sb-link" href="#prog2">LED Brightness</a>
+    <a class="sb-link" href="#prog3">Serial Monitor</a>
+    <a class="sb-link" href="#prog4">Switch Control</a>
+    <a class="sb-link" href="#prog5">Potentiometer</a>
+    <a class="sb-link" href="#prog6">Sensors &amp; Actuators</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-group">Exam Prep</div>
+    <a class="sb-link chapter" href="#ch6">Key Q&amp;A</a>
+    <a class="sb-link" href="#qa-m1">Module 1 Q&amp;A</a>
+    <a class="sb-link" href="#qa-m2">Module 2–3 Q&amp;A</a>
+    <a class="sb-link" href="#quick-ref">Quick Reference</a>
+  </div>
+</nav>
+
+<div id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Complete Study Guide</div>
+  <h1>Introduction to <em>Cyber Physical</em> Systems</h1>
+  <p class="hero-sub">A complete ebook covering CPS, IoT, Arduino programming, NodeMCU, sensor integration and exam preparation — from your course materials.</p>
+  <div class="hero-pills">
+    <span class="pill"><span class="pill-dot"></span>4 Modules</span>
+    <span class="pill"><span class="pill-dot" style="background:var(--green)"></span>10+ Programs</span>
+    <span class="pill"><span class="pill-dot" style="background:var(--purple)"></span>B.Tech II Semester</span>
+    <span class="pill"><span class="pill-dot" style="background:var(--amber)"></span>Exam Q&amp;A Included</span>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc-section">
+  <div class="toc-label">Contents</div>
+  <div class="toc-grid">
+    <a class="toc-card" href="#ch1" style="--tc: var(--c1)">
+      <div class="toc-num">Module 01</div>
+      <div class="toc-name">CPS &amp; IoT Fundamentals</div>
+      <div class="toc-desc">Architecture, sensors, real-time systems, safety, IoT stack</div>
+    </a>
+    <a class="toc-card" href="#ch2" style="--tc: var(--c2)">
+      <div class="toc-num">Module 02</div>
+      <div class="toc-name">Arduino Programming</div>
+      <div class="toc-desc">Data types, control flow, functions, loops, arrays</div>
+    </a>
+    <a class="toc-card" href="#ch3" style="--tc: var(--c3)">
+      <div class="toc-num">Module 03</div>
+      <div class="toc-name">Arduino in Detail</div>
+      <div class="toc-desc">I/O, PWM, UART / I²C / SPI, LED &amp; sensor interfacing</div>
+    </a>
+    <a class="toc-card" href="#ch4" style="--tc: var(--c4)">
+      <div class="toc-num">Module 04</div>
+      <div class="toc-name">NodeMCU / ESP32</div>
+      <div class="toc-desc">WiFi IoT, MQTT protocol, cloud connectivity</div>
+    </a>
+    <a class="toc-card" href="#ch5" style="--tc: var(--c5)">
+      <div class="toc-num">Lab</div>
+      <div class="toc-name">Arduino Programs</div>
+      <div class="toc-desc">LED, PWM, serial, sensors, motors — full code</div>
+    </a>
+    <a class="toc-card" href="#ch6" style="--tc: #6b7280">
+      <div class="toc-num">Exam</div>
+      <div class="toc-name">Key Q&amp;A</div>
+      <div class="toc-desc">Model answers &amp; quick reference cheat sheets</div>
+    </a>
+  </div>
+</div>
+
+<!-- ══════════ MODULE 1 ══════════ -->
+<div class="content" id="ch1">
+  <div class="ch-header" style="--cc: var(--c1)">
+    <div class="ch-eyebrow">Module 01</div>
+    <h1 class="ch-title">CPS &amp; IoT Fundamentals</h1>
+    <p class="ch-intro">Understanding Cyber-Physical Systems, how they tightly integrate computation with the physical world, and the foundational concepts of the Internet of Things.</p>
+  </div>
+
+  <div id="cps-intro">
+    <h2>What is a Cyber-Physical System?</h2>
+    <div class="def">
+      <div class="def-label">Definition — M101</div>
+      <p>A <strong>Cyber-Physical System (CPS)</strong> is a computing system that tightly integrates the physical world with computational elements — using sensors to read reality, processors to analyse and decide, and actuators to act back on the world.</p>
+    </div>
+
+    <p>The four foundational building blocks of any CPS:</p>
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <div class="cmp-title" style="color: var(--c1)">Sensors</div>
+        <ul>
+          <li>Detect physical phenomena</li>
+          <li>Convert to electrical signals</li>
+          <li>Temperature, light, motion, pressure</li>
+        </ul>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-title" style="color: var(--c2)">Actuators</div>
+        <ul>
+          <li>Receive commands from app layer</li>
+          <li>Turn digital signal → physical action</li>
+          <li>Motors, LEDs, relays, buzzers</li>
+        </ul>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-title" style="color: var(--c3)">Compute</div>
+        <ul>
+          <li>Microcontrollers, processors, cloud</li>
+          <li>Process sensor data</li>
+          <li>Run control algorithms</li>
+        </ul>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-title" style="color: var(--c4)">Physical World</div>
+        <ul>
+          <li>Subject to disturbances</li>
+          <li>Continuously monitored</li>
+          <li>Adjusted via feedback</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <span class="callout-icon">💡</span>
+      <div>
+        <div class="callout-title">Sensor vs Transducer</div>
+        <div class="callout-body">Every sensor is a transducer, but not every transducer is a sensor. A sensor <em>senses</em>; a transducer <em>converts energy</em>. A microphone converts sound → electrical: it's both. A temperature sensor that gives a digital reading: sensor only.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cps-architecture">
+    <h2>CPS Architecture — Three Layers</h2>
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-num">3</div>
+        <div class="layer-body" style="background: var(--purple-light); border-color: #ddd6fe;">
+          <div class="layer-name" style="color: var(--purple)">Application Layer</div>
+          <p class="layer-desc">Processes and analyses data. Sends control signals to physical devices. Runs intelligent algorithms for decision-making.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">2</div>
+        <div class="layer-body" style="background: var(--amber-light); border-color: #fde68a;">
+          <div class="layer-name" style="color: var(--amber)">Transportation Layer</div>
+          <p class="layer-desc">Transmits data between layers securely. Protocols: Wi-Fi, Bluetooth, Zigbee, 4G/5G, Ethernet. Data should be encrypted.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">1</div>
+        <div class="layer-body" style="background: var(--accent-light); border-color: var(--accent-mid);">
+          <div class="layer-name" style="color: var(--c1)">Perception Layer</div>
+          <p class="layer-desc">Detects physical changes in real time. Converts physical signals into digital data. Devices: sensors, RFID tags, cameras, GPS, lasers.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Additional System Components</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Component</th><th>Role</th><th>Example</th></tr>
+      <tr><td>Communication Interfaces</td><td>Transfer data between layers securely</td><td>HTTP, MQTT, CoAP</td></tr>
+      <tr><td>Control Systems</td><td>Monitor real-time data; send instructions to actuators</td><td>PLC, microcontroller</td></tr>
+      <tr><td>Data Processing &amp; Storage</td><td>Analyse and store real-time data; support ML decisions</td><td>Cloud server, edge node</td></tr>
+      <tr><td>Feedback Loops</td><td>Monitor &amp; adjust system based on environmental changes</td><td>Adaptive cruise control</td></tr>
+      <tr><td>Security Systems</td><td>Protect data; detect cyber threats; ensure safe operation</td><td>Firewall, TLS, IDS</td></tr>
+    </table></div>
+  </div>
+
+  <div id="cps-features">
+    <h2>Key Features of CPS</h2>
+
+    <h3>Reactive Computation (M102)</h3>
+    <p>The system continuously observes its environment and reacts in real time. Three modes:</p>
+    <ul>
+      <li><strong>Event-driven</strong> — responds to specific events (button press, threshold breach)</li>
+      <li><strong>Time-driven</strong> — runs at fixed intervals regardless of events</li>
+      <li><strong>Continuous</strong> — always-running monitoring loops</li>
+    </ul>
+
+    <h3>Concurrency (M103)</h3>
+    <div class="def">
+      <div class="def-label">Definition</div>
+      <p>Concurrency in CPS is the <strong>simultaneous execution</strong> of multiple tasks — reading sensor data, running control algorithms, communicating over networks, and actuating components — all at once.</p>
+    </div>
+    <p><strong>Managed with:</strong> RTOS, task scheduling, Mutex, Semaphores, time-triggered architectures.</p>
+    <p><strong>Challenges:</strong> race conditions, deadlocks, timing interference, data inconsistency, resource sharing.</p>
+
+    <h3>Real-Time Computation (M105)</h3>
+    <div class="callout warn">
+      <span class="callout-icon">⏱</span>
+      <div>
+        <div class="callout-title">Core Principle</div>
+        <div class="callout-body">"A correct answer delivered <em>late</em> is considered <em>wrong</em> in a real-time system."</div>
+      </div>
+    </div>
+    <div class="table-wrap"><table>
+      <tr><th>Type</th><th>Consequence of Missing Deadline</th><th>Examples</th></tr>
+      <tr><td><span class="badge blue">Hard</span> Real-Time</td><td>System failure / catastrophe</td><td>Aviation, airbag, cardiac devices</td></tr>
+      <tr><td><span class="badge amber">Soft</span> Real-Time</td><td>Performance degrades, continues</td><td>GPS tracking, infotainment</td></tr>
+      <tr><td><span class="badge purple">Firm</span> Real-Time</td><td>Result useless but not catastrophic</td><td>Agricultural alerts</td></tr>
+    </table></div>
+
+    <h3>Safety (M106)</h3>
+    <p>Ensures the system causes no harm even in the presence of faults. Key techniques:</p>
+    <ul>
+      <li><strong>Safety by design</strong> — identify hazards and design control logic to avoid them</li>
+      <li><strong>Redundancy</strong> — multiple sensors, software instances, communication channels</li>
+      <li><strong>Fail-Safe mechanisms</strong> — default to a safe state on failure</li>
+      <li><strong>Isolation</strong> — safety-critical functions isolated from non-critical (car infotainment ≠ braking)</li>
+      <li><strong>Cyber security</strong> — secure communication, authentication, intrusion detection</li>
+    </ul>
+  </div>
+
+  <div id="iot-intro">
+    <h2>Internet of Things (IoT)</h2>
+    <div class="def">
+      <div class="def-label">Definition — M109</div>
+      <p>The <strong>Internet of Things (IoT)</strong> is a network of physical objects embedded with sensors, actuators, processing capability, and connectivity that enables them to collect, exchange, and act on data over the Internet.</p>
+    </div>
+
+    <h3>IoT vs Embedded Systems vs CPS</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Feature</th><th>Embedded System</th><th>IoT</th><th>CPS</th></tr>
+      <tr><td>Connectivity</td><td>Standalone, no network</td><td>Internet-connected</td><td>Networked + physical integration</td></tr>
+      <tr><td>Focus</td><td>Device control</td><td>Data exchange</td><td>Real-time physical control</td></tr>
+      <tr><td>Feedback loop</td><td>No</td><td>Partial</td><td>Yes — continuous</td></tr>
+      <tr><td>Example</td><td>Microwave controller</td><td>Smart thermostat</td><td>Autonomous vehicle</td></tr>
+    </table></div>
+
+    <h3>IoT Security Challenges</h3>
+    <ul>
+      <li><strong>Man-in-the-Middle (MITM)</strong> — attacker intercepts and alters data</li>
+      <li><strong>DDoS attacks</strong> — compromised devices flood servers with traffic</li>
+      <li><strong>Unauthorized access</strong> — weak security allows device takeover</li>
+    </ul>
+    <p><strong>Solutions:</strong> End-to-end encryption (TLS), device authentication (certificates/tokens), secure protocols (MQTT over TLS, HTTPS).</p>
+  </div>
+
+  <div id="sensors-actuators">
+    <h2>Sensors &amp; Actuators</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Classification</th><th>Type A</th><th>Type B</th></tr>
+      <tr><td>Source</td><td><strong>Primary</strong> — directly measures</td><td><strong>Secondary</strong> — measures via another quantity</td></tr>
+      <tr><td>Power</td><td><strong>Active</strong> — needs external power</td><td><strong>Passive</strong> — generates own output</td></tr>
+      <tr><td>Signal</td><td><strong>Analog</strong> — continuous output</td><td><strong>Digital</strong> — discrete HIGH/LOW</td></tr>
+    </table></div>
+
+    <h3>Actuator Types</h3>
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <div class="cmp-title" style="color:var(--c1)">Thermal</div>
+        <ul><li>Bimetallic strips</li><li>SMA (shape-memory alloy)</li></ul>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-title" style="color:var(--c2)">Electrical</div>
+        <ul><li>Relays, solenoids</li><li>LEDs, buzzers</li></ul>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-title" style="color:var(--c3)">Mechanical</div>
+        <ul><li>DC motors, servo motors</li><li>Stepper motors, linear actuators</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="iot-stack">
+    <h2>IoT Stack Architecture</h2>
+    <div class="layers">
+      <div class="layer"><div class="layer-num">5</div>
+        <div class="layer-body" style="background:var(--purple-light);border-color:#ddd6fe">
+          <div class="layer-name" style="color:var(--purple)">Business Layer</div>
+          <p class="layer-desc">Overall management, business logic, analytics, decision-making, energy optimisation.</p>
+        </div>
+      </div>
+      <div class="layer"><div class="layer-num">4</div>
+        <div class="layer-body" style="background:#fdf2f8;border-color:#fbcfe8">
+          <div class="layer-name" style="color:#db2777">Application Layer</div>
+          <p class="layer-desc">User-facing apps (mobile/web). Displays data, sends alerts, allows remote device control.</p>
+        </div>
+      </div>
+      <div class="layer"><div class="layer-num">3</div>
+        <div class="layer-body" style="background:var(--amber-light);border-color:#fde68a">
+          <div class="layer-name" style="color:var(--amber)">Processing Layer (Cloud / Edge)</div>
+          <p class="layer-desc">Stores, processes, and analyses data. ML, databases, real-time analytics. AWS, Azure, edge nodes.</p>
+        </div>
+      </div>
+      <div class="layer"><div class="layer-num">2</div>
+        <div class="layer-body" style="background:var(--green-light);border-color:#bbf7d0">
+          <div class="layer-name" style="color:var(--green)">Transport Layer</div>
+          <p class="layer-desc">Transmits data from devices to processing. MQTT, HTTP, CoAP. Wi-Fi, Bluetooth, Cellular, LoRa.</p>
+        </div>
+      </div>
+      <div class="layer"><div class="layer-num">1</div>
+        <div class="layer-body" style="background:var(--accent-light);border-color:var(--accent-mid)">
+          <div class="layer-name" style="color:var(--c1)">Device Layer</div>
+          <p class="layer-desc">Physical sensors and actuators. Collects data from the environment. Arduino, Raspberry Pi, custom hardware.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Cloud vs Edge Computing</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Feature</th><th>Cloud</th><th>Edge</th></tr>
+      <tr><td>Processing Location</td><td>Remote servers</td><td>Near device / local</td></tr>
+      <tr><td>Latency</td><td>Higher</td><td>Lower (faster response)</td></tr>
+      <tr><td>Internet Dependency</td><td>High</td><td>Low</td></tr>
+      <tr><td>Scalability</td><td>Very high</td><td>Limited</td></tr>
+      <tr><td>Best For</td><td>Large-scale analytics, long-term storage</td><td>Time-critical decisions, privacy</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══════════ MODULE 2 ══════════ -->
+<div class="content" id="ch2" style="border-top: 1px solid var(--border)">
+  <div class="ch-header" style="--cc: var(--c2)">
+    <div class="ch-eyebrow">Module 02</div>
+    <h1 class="ch-title">Arduino Programming</h1>
+    <p class="ch-intro">From zero to writing your first Arduino programs — understanding the platform, IDE, data types, control flow, and functions.</p>
+  </div>
+
+  <div id="arduino-intro">
+    <h2>What is Arduino?</h2>
+    <div class="def">
+      <div class="def-label">Definition</div>
+      <p>Arduino is an open-source platform based on easy-to-use hardware and software that enables users to sense and control the physical world by reading inputs from sensors and controlling outputs such as motors, LEDs, and displays.</p>
+    </div>
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <div class="cmp-title" style="color:var(--c4)">What Arduino Can Do</div>
+        <ul>
+          <li>Read temperature, light, motion, buttons</li>
+          <li>Control LEDs, motors, relays, buzzers</li>
+          <li>Communicate via Bluetooth, Wi-Fi, GSM</li>
+          <li>Build IoT and automation projects</li>
+        </ul>
+      </div>
+      <div class="cmp-card">
+        <div class="cmp-title" style="color:var(--c1)">Key Advantages</div>
+        <ul>
+          <li>Open-source hardware and software</li>
+          <li>Easy to learn — simplified C/C++</li>
+          <li>Low cost, cross-platform</li>
+          <li>Strong community support</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Arduino Pin Types</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Pin Type</th><th>Function</th><th>Values</th></tr>
+      <tr><td>Digital Pins</td><td>HIGH (1) or LOW (0); some support PWM (~)</td><td>0 or 1</td></tr>
+      <tr><td>Analog Pins (A0–A5)</td><td>Read varying voltages via 10-bit ADC</td><td>0 to 1023</td></tr>
+      <tr><td>Power Pins</td><td>Supply voltage and ground to components</td><td>5V, 3.3V, GND, Vin</td></tr>
+    </table></div>
+  </div>
+
+  <div id="arduino-structure">
+    <h2>Program Structure</h2>
+    <p>Every Arduino program must have exactly two functions:</p>
+    <div class="code-card">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-name">basic_structure.ino</span>
+        <span class="code-tag">Arduino C++</span>
+      </div>
+      <pre><code><span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="cmt">// Runs ONCE when the board powers on or resets</span>
+  <span class="cmt">// Initialise pins, serial communication, etc.</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="cmt">// Runs FOREVER — repeats continuously</span>
+  <span class="cmt">// All main logic goes here</span>
+}</code></pre>
+      <div class="code-desc"><code>setup()</code> is the preparation stage (runs once). <code>loop()</code> is where the main work happens — Arduino keeps running it again and again until power is removed or a new program is uploaded.</div>
+    </div>
+  </div>
+
+  <div id="data-types">
+    <h2>Data Types</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Type</th><th>Size</th><th>Range</th><th>Use For</th><th>Example</th></tr>
+      <tr><td><code>int</code></td><td>2 bytes</td><td>–32,768 to 32,767</td><td>Whole numbers</td><td><code>int temp = 25;</code></td></tr>
+      <tr><td><code>unsigned int</code></td><td>2 bytes</td><td>0 to 65,535</td><td>Positive integers only</td><td><code>unsigned int speed = 100;</code></td></tr>
+      <tr><td><code>long</code></td><td>4 bytes</td><td>–2.1B to 2.1B</td><td>Large whole numbers</td><td><code>long dist = 100000;</code></td></tr>
+      <tr><td><code>unsigned long</code></td><td>4 bytes</td><td>0 to 4.29B</td><td>Timers, millis()</td><td><code>unsigned long t = millis();</code></td></tr>
+      <tr><td><code>float</code></td><td>4 bytes</td><td>~±3.4×10³⁸</td><td>Decimal numbers</td><td><code>float temp = 36.5;</code></td></tr>
+      <tr><td><code>char</code></td><td>1 byte</td><td>–128 to 127</td><td>Single characters (ASCII)</td><td><code>char grade = 'A';</code></td></tr>
+      <tr><td><code>bool</code></td><td>1 byte</td><td>true / false</td><td>Boolean logic</td><td><code>bool ledOn = true;</code></td></tr>
+      <tr><td><code>String</code></td><td>dynamic</td><td>—</td><td>Text sequences</td><td><code>String msg = "Hello";</code></td></tr>
+    </table></div>
+    <div class="callout tip">
+      <span class="callout-icon">🎯</span>
+      <div>
+        <div class="callout-title">Memory Tip</div>
+        <div class="callout-body">On Arduino Uno, <code>int</code> is 2 bytes (16-bit). On most computers, it's 4 bytes. This difference matters for range calculations in exams.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="control-flow">
+    <h2>Control Statements</h2>
+    <div class="code-card">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">conditionals.ino</span><span class="code-tag">if / switch</span></div>
+      <pre><code><span class="cmt">// if / else if / else</span>
+<span class="kw">if</span> (temperature > <span class="num">30</span>) {
+  <span class="fn">digitalWrite</span>(fanPin, HIGH);
+} <span class="kw">else if</span> (temperature > <span class="num">20</span>) {
+  <span class="fn">digitalWrite</span>(fanPin, LOW);
+} <span class="kw">else</span> {
+  <span class="fn">Serial</span>.<span class="fn">println</span>(<span class="str">"Cool"</span>);
+}
+
+<span class="cmt">// switch / case</span>
+<span class="kw">switch</span> (mode) {
+  <span class="kw">case</span> <span class="num">1</span>: <span class="cmt">/* action */</span> <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="num">2</span>: <span class="cmt">/* action */</span> <span class="kw">break</span>;
+  <span class="kw">default</span>: <span class="cmt">/* fallback */</span>
+}</code></pre>
+    </div>
+
+    <h3>Loops</h3>
+    <div class="code-card">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">loops.ino</span><span class="code-tag">for / while / do-while</span></div>
+      <pre><code><span class="cmt">// for — known count</span>
+<span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i < <span class="num">10</span>; i++) { <span class="fn">Serial</span>.<span class="fn">println</span>(i); }
+
+<span class="cmt">// while — condition-based</span>
+<span class="kw">while</span> (buttonPressed) { <span class="fn">digitalWrite</span>(ledPin, HIGH); }
+
+<span class="cmt">// do-while — always runs at least once</span>
+<span class="kw">do</span> { reading = <span class="fn">analogRead</span>(A0); } <span class="kw">while</span> (reading < <span class="num">500</span>);</code></pre>
+    </div>
+  </div>
+
+  <div id="functions">
+    <h2>Functions &amp; Arrays</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Function</th><th>Description</th><th>Unit</th></tr>
+      <tr><td><code>delay(ms)</code></td><td>Pauses execution (blocking)</td><td>milliseconds</td></tr>
+      <tr><td><code>delayMicroseconds(µs)</code></td><td>Very short pause</td><td>microseconds</td></tr>
+      <tr><td><code>millis()</code></td><td>Time since program start (non-blocking)</td><td>milliseconds</td></tr>
+      <tr><td><code>micros()</code></td><td>Time since program start</td><td>microseconds</td></tr>
+    </table></div>
+    <div class="callout purple">
+      <span class="callout-icon">⚠️</span>
+      <div>
+        <div class="callout-title">delay() vs millis()</div>
+        <div class="callout-body"><code>delay()</code> blocks everything — Arduino does nothing else during it. <code>millis()</code> lets the program check elapsed time without freezing. For real systems, prefer <code>millis()</code> for non-blocking timing.</div>
+      </div>
+    </div>
+    <div class="code-card">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">arrays.ino</span><span class="code-tag">Arrays</span></div>
+      <pre><code><span class="type">int</span> ledPins[] = {<span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>};
+
+<span class="fn">digitalWrite</span>(ledPins[<span class="num">0</span>], HIGH);   <span class="cmt">// Access element (0-indexed)</span>
+
+<span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i < <span class="num">5</span>; i++) {
+  <span class="fn">pinMode</span>(ledPins[i], OUTPUT);    <span class="cmt">// Iterate</span>
+}</code></pre>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODULE 3 ══════════ -->
+<div class="content" id="ch3" style="border-top: 1px solid var(--border)">
+  <div class="ch-header" style="--cc: var(--c3)">
+    <div class="ch-eyebrow">Module 03</div>
+    <h1 class="ch-title">Arduino in Detail</h1>
+    <p class="ch-intro">Deep dive into I/O functions, PWM, communication protocols (UART, I²C, SPI), and how to interface LEDs, sensors, and displays.</p>
+  </div>
+
+  <div id="io-functions">
+    <h2>Arduino I/O Functions</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Mode / Function</th><th>Description</th></tr>
+      <tr><td><code>pinMode(pin, OUTPUT)</code></td><td>Pin sends voltage out — to control LEDs, relays</td></tr>
+      <tr><td><code>pinMode(pin, INPUT)</code></td><td>Pin reads voltage in — from sensors, buttons</td></tr>
+      <tr><td><code>pinMode(pin, INPUT_PULLUP)</code></td><td>Like INPUT, but internal resistor pulls pin HIGH. Button NOT pressed = HIGH; pressed = LOW.</td></tr>
+      <tr><td><code>digitalWrite(pin, HIGH/LOW)</code></td><td>Set digital pin to 5V (HIGH) or 0V (LOW)</td></tr>
+      <tr><td><code>digitalRead(pin)</code></td><td>Returns HIGH or LOW based on pin voltage</td></tr>
+      <tr><td><code>analogRead(pin)</code></td><td>Reads 0–1023 from analog pin (10-bit ADC)</td></tr>
+      <tr><td><code>analogWrite(pin, 0–255)</code></td><td>Generates PWM on ~ pin</td></tr>
+    </table></div>
+
+    <h3>ADC — Analog to Digital Conversion</h3>
+    <div class="formula">0V → 0 &nbsp;|&nbsp; 5V → 1023 &nbsp;|&nbsp; 2.5V → ~511 &nbsp;|&nbsp; Voltage = (ADC ÷ 1023) × 5</div>
+  </div>
+
+  <div id="pwm">
+    <h2>PWM — Pulse Width Modulation</h2>
+    <div class="def">
+      <div class="def-label">What is PWM?</div>
+      <p>PWM simulates analog voltage by rapidly switching a digital pin ON and OFF. The <strong>duty cycle</strong> — the ratio of ON time to total period — controls the average voltage and therefore the perceived output level.</p>
+    </div>
+    <div class="callout info">
+      <span class="callout-icon">📌</span>
+      <div>
+        <div class="callout-title">PWM Pins on Arduino Uno</div>
+        <div class="callout-body">Only pins marked with <code>~</code> support PWM: <strong>3, 5, 6, 9, 10, 11</strong>.</div>
+      </div>
+    </div>
+    <div class="table-wrap"><table>
+      <tr><th>analogWrite Value</th><th>Duty Cycle</th><th>Effective Voltage</th><th>LED Effect</th></tr>
+      <tr><td>0</td><td>0%</td><td>0 V</td><td>Off</td></tr>
+      <tr><td>64</td><td>25%</td><td>~1.25 V</td><td>Dim</td></tr>
+      <tr><td>128</td><td>50%</td><td>~2.5 V</td><td>Medium</td></tr>
+      <tr><td>192</td><td>75%</td><td>~3.75 V</td><td>Bright</td></tr>
+      <tr><td>255</td><td>100%</td><td>5 V</td><td>Full brightness</td></tr>
+    </table></div>
+    <p><strong>Real-world uses:</strong> LED dimming, fan speed control, motor speed control, servo motor positioning, audio generation.</p>
+  </div>
+
+  <div id="communication">
+    <h2>Arduino Communication Protocols</h2>
+    <div class="hbox blue">
+      <h3 style="margin-top:0; color:var(--c1)">UART — Serial Communication</h3>
+      <p><strong>Universal Asynchronous Receiver Transmitter</strong> — transmits 1 bit at a time via TX/RX wires. Asynchronous (no shared clock needed).</p>
+      <pre><code><span class="fn">Serial</span>.<span class="fn">begin</span>(<span class="num">9600</span>);       <span class="cmt">// Baud rate</span>
+<span class="fn">Serial</span>.<span class="fn">println</span>(<span class="str">"Hello"</span>); <span class="cmt">// Send + newline</span>
+<span class="fn">Serial</span>.<span class="fn">available</span>();     <span class="cmt">// Bytes waiting to be read</span>
+<span class="fn">Serial</span>.<span class="fn">parseInt</span>();      <span class="cmt">// Read an integer</span></code></pre>
+    </div>
+    <div class="hbox purple" style="margin-top: 12px">
+      <h3 style="margin-top:0; color:var(--purple)">I²C — Inter-Integrated Circuit</h3>
+      <p>Uses only <strong>2 wires</strong> (SDA + SCL). Synchronous. Supports multiple devices on one bus. Used for: LCD, RTC, OLED, IMU sensors.</p>
+    </div>
+    <div class="hbox amber" style="margin-top: 12px">
+      <h3 style="margin-top:0; color:var(--amber)">SPI — Serial Peripheral Interface</h3>
+      <p><strong>4 wires.</strong> Synchronous, full-duplex. Faster than I²C. Used for SD cards, displays, DACs.</p>
+      <div class="table-wrap" style="margin-top:10px"><table>
+        <tr><th>Pin</th><th>Direction</th><th>Name</th></tr>
+        <tr><td>MOSI</td><td>Arduino → Device</td><td>Master Out Slave In</td></tr>
+        <tr><td>MISO</td><td>Device → Arduino</td><td>Master In Slave Out</td></tr>
+        <tr><td>SCK</td><td>Clock</td><td>Serial Clock</td></tr>
+        <tr><td>SS/CS</td><td>Select</td><td>Slave Select</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="interfacing">
+    <h2>LED Interfacing Methods</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Method</th><th>Circuit</th><th>LED ON when pin is</th></tr>
+      <tr><td><strong>Sourcing</strong></td><td>Pin → Resistor → LED → GND</td><td>HIGH (5V)</td></tr>
+      <tr><td><strong>Sinking</strong></td><td>5V → Resistor → LED → Pin</td><td>LOW (0V)</td></tr>
+    </table></div>
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <div>
+        <div class="callout-title">Why a resistor?</div>
+        <div class="callout-body">Arduino gives 5V but an LED needs only 2–3V. A current-limiting resistor (220Ω–470Ω) prevents burning the LED.</div>
+      </div>
+    </div>
+    <h3>INPUT_PULLUP with Push Buttons</h3>
+    <ul>
+      <li>Button <strong>NOT pressed</strong> → pin reads <strong>HIGH</strong> (pulled up to 5V internally)</li>
+      <li>Button <strong>pressed</strong> → pin connects to GND → reads <strong>LOW</strong></li>
+      <li>Logic is <em>inverted</em> — LOW means pressed. No external resistor needed.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════ MODULE 4 ══════════ -->
+<div class="content" id="ch4" style="border-top: 1px solid var(--border)">
+  <div class="ch-header" style="--cc: var(--c4)">
+    <div class="ch-eyebrow">Module 04</div>
+    <h1 class="ch-title">NodeMCU / ESP32</h1>
+    <p class="ch-intro">Building WiFi-enabled IoT devices — connecting to the internet, publishing sensor data via MQTT, and cloud integration.</p>
+  </div>
+
+  <div id="nodemcu-intro">
+    <h2>What is NodeMCU?</h2>
+    <div class="def">
+      <div class="def-label">Definition</div>
+      <p>NodeMCU (Node MicroController Unit) is an open-source IoT development platform based on the <strong>ESP8266 Wi-Fi microcontroller</strong>, designed to make Wi-Fi-enabled embedded and IoT applications easy to build.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <tr><th>Feature</th><th>Arduino Uno</th><th>NodeMCU ESP8266</th><th>ESP32</th></tr>
+      <tr><td>WiFi</td><td>No (requires shield)</td><td>Built-in 2.4 GHz</td><td>Built-in 2.4 GHz</td></tr>
+      <tr><td>Bluetooth</td><td>No</td><td>No</td><td>BT + BLE</td></tr>
+      <tr><td>CPU</td><td>ATmega328P 8-bit</td><td>ESP8266 32-bit</td><td>Dual-core 32-bit</td></tr>
+      <tr><td>Clock Speed</td><td>16 MHz</td><td>80/160 MHz</td><td>240 MHz</td></tr>
+      <tr><td>Flash</td><td>32 KB</td><td>4 MB</td><td>4–16 MB</td></tr>
+    </table></div>
+  </div>
+
+  <div id="wifi-connect">
+    <h2>Connecting to WiFi</h2>
+    <div class="code-card">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">wifi_connect.ino</span><span class="code-tag">ESP8266</span></div>
+      <pre><code>#include &lt;ESP8266WiFi.h&gt;
+
+<span class="kw">const</span> <span class="type">char</span>* ssid = <span class="str">"Your_WiFi_Name"</span>;
+<span class="kw">const</span> <span class="type">char</span>* password = <span class="str">"Your_Password"</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">Serial</span>.<span class="fn">begin</span>(<span class="num">115200</span>);
+  <span class="fn">WiFi</span>.<span class="fn">begin</span>(ssid, password);
+  <span class="kw">while</span> (<span class="fn">WiFi</span>.<span class="fn">status</span>() != WL_CONNECTED) {
+    <span class="fn">delay</span>(<span class="num">500</span>); <span class="fn">Serial</span>.<span class="fn">print</span>(<span class="str">"."</span>);
+  }
+  <span class="fn">Serial</span>.<span class="fn">println</span>(<span class="str">"Connected!"</span>);
+  <span class="fn">Serial</span>.<span class="fn">println</span>(<span class="fn">WiFi</span>.<span class="fn">localIP</span>());
+}</code></pre>
+      <div class="code-desc">The <code>while</code> loop keeps checking until connection is established. <code>WiFi.localIP()</code> returns the assigned IP address.</div>
+    </div>
+  </div>
+
+  <div id="mqtt">
+    <h2>MQTT Protocol</h2>
+    <div class="def">
+      <div class="def-label">Definition</div>
+      <p><strong>MQTT (Message Queuing Telemetry Transport)</strong> is a lightweight publish-subscribe messaging protocol for IoT devices with limited bandwidth and battery. A central <strong>broker</strong> routes messages between devices.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <tr><th>Concept</th><th>Description</th></tr>
+      <tr><td>Broker</td><td>Central server routing messages (Mosquitto, HiveMQ, AWS IoT)</td></tr>
+      <tr><td>Publisher</td><td>Device that sends messages to a topic</td></tr>
+      <tr><td>Subscriber</td><td>Device that listens to a topic for messages</td></tr>
+      <tr><td>Topic</td><td>String-based channel name e.g. <code>home/temperature</code></td></tr>
+      <tr><td>QoS 0</td><td>At most once — fire and forget</td></tr>
+      <tr><td>QoS 1</td><td>At least once — guaranteed delivery</td></tr>
+      <tr><td>QoS 2</td><td>Exactly once — highest reliability</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══════════ PROGRAMS ══════════ -->
+<div class="content" id="ch5" style="border-top: 1px solid var(--border)">
+  <div class="ch-header" style="--cc: var(--c5)">
+    <div class="ch-eyebrow">Lab Programs</div>
+    <h1 class="ch-title">Arduino Programs</h1>
+    <p class="ch-intro">All 10+ hands-on programs — full code with explanations and key concepts highlighted.</p>
+  </div>
+
+  <div id="prog1">
+    <h2>Program 1 — LED Blinking</h2>
+    <div class="code-card">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">led_blink.ino</span><span class="code-tag">Program 1</span></div>
+      <pre><code>#<span class="kw">define</span> LED_PIN <span class="num">12</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(LED_PIN, OUTPUT);
+  <span class="fn">Serial</span>.<span class="fn">begin</span>(<span class="num">9600</span>);
+  <span class="fn">Serial</span>.<span class="fn">println</span>(<span class="str">"Initialization completed"</span>);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="fn">digitalWrite</span>(LED_PIN, HIGH);
+  <span class="fn">delay</span>(<span class="num">1000</span>);
+  <span class="fn">digitalWrite</span>(LED_PIN, LOW);
+  <span class="fn">delay</span>(<span class="num">1000</span>);
+}</code></pre>
+      <div class="code-desc">Blinks an LED on pin 12 at 1-second intervals. <code>#define</code> creates a named constant — good practice over magic numbers. Serial monitor shows debug messages.</div>
+    </div>
+  </div>
+
+  <div id="prog2">
+    <h2>Program 2 — LED Brightness (PWM Fade)</h2>
+    <div class="code-card">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">led_fade.ino</span><span class="code-tag">Program 2 · PWM</span></div>
+      <pre><code><span class="type">int</span> led = <span class="num">9</span>;           <span class="cmt">// Must be a PWM pin (~9)</span>
+<span class="type">int</span> brightness = <span class="num">0</span>;
+<span class="type">int</span> fadeAmount = <span class="num">5</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() { <span class="fn">pinMode</span>(led, OUTPUT); }
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="fn">analogWrite</span>(led, brightness);
+  brightness += fadeAmount;
+  <span class="kw">if</span> (brightness == <span class="num">0</span> || brightness == <span class="num">255</span>)
+    fadeAmount = -fadeAmount;   <span class="cmt">// Reverse direction</span>
+  <span class="fn">delay</span>(<span class="num">30</span>);
+}</code></pre>
+      <div class="code-desc">Creates a breathing effect. When brightness reaches 0 or 255, <code>fadeAmount</code> flips sign to reverse direction. <code>analogWrite</code> generates PWM — values 0 (off) to 255 (full).</div>
+    </div>
+  </div>
+
+  <div id="prog3">
+    <h2>Program 3 — Serial Monitor</h2>
+    <div class="code-card">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">serial_monitor.ino</span><span class="code-tag">Program 3</span></div>
+      <pre><code><span class="kw">const</span> <span class="type">int</span> ledPin = <span class="num">13</span>;
+<span class="type">int</span> blinkCount = <span class="num">0</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(ledPin, OUTPUT);
+  <span class="fn">Serial</span>.<span class="fn">begin</span>(<span class="num">9600</span>);
+  <span class="fn">Serial</span>.<span class="fn">println</span>(<span class="str">"Enter number of blinks:"</span>);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">if</span> (<span class="fn">Serial</span>.<span class="fn">available</span>() > <span class="num">0</span>) {
+    blinkCount = <span class="fn">Serial</span>.<span class="fn">parseInt</span>();
+    <span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i < blinkCount; i++) {
+      <span class="fn">digitalWrite</span>(ledPin, HIGH); <span class="fn">delay</span>(<span class="num">500</span>);
+      <span class="fn">digitalWrite</span>(ledPin, LOW);  <span class="fn">delay</span>(<span class="num">500</span>);
+    }
+    <span class="fn">Serial</span>.<span class="fn">println</span>(<span class="str">"Done. Enter next number:"</span>);
+  }
+}</code></pre>
+      <div class="code-desc">Two-way serial communication. User types a number → Arduino blinks the LED that many times → confirms. <code>Serial.available()</code> returns how many bytes are waiting to be read.</div>
+    </div>
+  </div>
+
+  <div id="prog4">
+    <h2>Program 4 — LED with Push Button</h2>
+    <div class="code-card">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">button_led.ino</span><span class="code-tag">Program 4</span></div>
+      <pre><code><span class="type">int</span> buttonPin = <span class="num">2</span>;
+<span class="type">int</span> ledPin = <span class="num">13</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(buttonPin, INPUT_PULLUP);
+  <span class="fn">pinMode</span>(ledPin, OUTPUT);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">if</span> (<span class="fn">digitalRead</span>(buttonPin) == LOW) {  <span class="cmt">// LOW = pressed</span>
+    <span class="fn">digitalWrite</span>(ledPin, HIGH);
+  } <span class="kw">else</span> {
+    <span class="fn">digitalWrite</span>(ledPin, LOW);
+  }
+}</code></pre>
+      <div class="code-desc"><code>INPUT_PULLUP</code>: pin reads HIGH by default. Pressing button connects to GND → reads LOW. Logic is inverted. No external resistor needed.</div>
+    </div>
+  </div>
+
+  <div id="prog5">
+    <h2>Program 5 — Potentiometer Brightness</h2>
+    <div class="code-card">
+      <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">potentiometer.ino</span><span class="code-tag">Program 5 · Analog</span></div>
+      <pre><code><span class="type">int</span> potPin = A0;
+<span class="type">int</span> ledPin = <span class="num">9</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() { <span class="fn">pinMode</span>(ledPin, OUTPUT); }
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="type">int</span> potValue = <span class="fn">analogRead</span>(potPin);   <span class="cmt">// 0–1023 (10-bit)</span>
+  <span class="type">int</span> brightness = potValue / <span class="num">4</span>;        <span class="cmt">// 0–255 (8-bit)</span>
+  <span class="fn">analogWrite</span>(ledPin, brightness);
+}</code></pre>
+      <div class="code-desc">Reads potentiometer (0–1023) and maps to PWM brightness (0–255). Dividing by ~4 converts between the two ranges. Turn the knob to control brightness in real time.</div>
+    </div>
+  </div>
+
+  <div class="divider" id="prog6"></div>
+  <h2>Program 6 — Sensor Integration</h2>
+
+  <div class="code-card">
+    <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">ultrasonic_lcd.ino</span><span class="code-tag">Ultrasonic + LCD</span></div>
+    <pre><code>#include &lt;LiquidCrystal.h&gt;
+LiquidCrystal lcd(<span class="num">7</span>,<span class="num">6</span>,<span class="num">5</span>,<span class="num">4</span>,<span class="num">3</span>,<span class="num">2</span>);
+#define sensorPin <span class="num">9</span>
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="fn">pinMode</span>(sensorPin, OUTPUT);
+  <span class="fn">digitalWrite</span>(sensorPin, HIGH);
+  <span class="fn">delayMicroseconds</span>(<span class="num">10</span>);           <span class="cmt">// 10µs trigger pulse</span>
+  <span class="fn">digitalWrite</span>(sensorPin, LOW);
+  
+  <span class="fn">pinMode</span>(sensorPin, INPUT);
+  <span class="type">long</span> duration = <span class="fn">pulseIn</span>(sensorPin, HIGH);
+  <span class="type">float</span> distance = (duration * <span class="num">0.0343</span>) / <span class="num">2</span>; <span class="cmt">// cm</span>
+  
+  lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"Distance:"</span>);
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(distance); lcd.<span class="fn">print</span>(<span class="str">" cm"</span>);
+  <span class="fn">delay</span>(<span class="num">500</span>);
+}</code></pre>
+    <div class="code-desc">Sends a 10µs trigger pulse, reads echo duration. Distance = (duration × 0.0343) ÷ 2 — divide by 2 for round-trip. Speed of sound = 0.0343 cm/µs. Displays on 16×2 LCD.</div>
+  </div>
+
+  <div class="code-card">
+    <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">pir_sensor.ino</span><span class="code-tag">PIR Motion</span></div>
+    <pre><code><span class="type">int</span> pirPin = <span class="num">8</span>, ledPin = <span class="num">12</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(pirPin, INPUT);
+  <span class="fn">pinMode</span>(ledPin, OUTPUT);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">if</span> (<span class="fn">digitalRead</span>(pirPin) == HIGH) {
+    <span class="fn">digitalWrite</span>(ledPin, HIGH);  <span class="cmt">// Motion detected → LED ON</span>
+  } <span class="kw">else</span> {
+    <span class="fn">digitalWrite</span>(ledPin, LOW);
+  }
+}</code></pre>
+    <div class="code-desc">PIR sensor outputs HIGH when motion is detected. Digital output — simple HIGH/LOW reading. Used in security systems and automatic lighting.</div>
+  </div>
+
+  <div class="code-card">
+    <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">dc_motor.ino</span><span class="code-tag">DC Motor · L298N</span></div>
+    <pre><code><span class="type">int</span> ENA=<span class="num">9</span>, IN1=<span class="num">8</span>, IN2=<span class="num">7</span>;
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="cmt">// Forward</span>
+  <span class="fn">digitalWrite</span>(IN1,HIGH); <span class="fn">digitalWrite</span>(IN2,LOW);
+  <span class="fn">analogWrite</span>(ENA,<span class="num">255</span>); <span class="fn">delay</span>(<span class="num">3000</span>);
+  <span class="cmt">// Stop</span>
+  <span class="fn">analogWrite</span>(ENA,<span class="num">0</span>); <span class="fn">delay</span>(<span class="num">3000</span>);
+  <span class="cmt">// Reverse</span>
+  <span class="fn">digitalWrite</span>(IN1,LOW); <span class="fn">digitalWrite</span>(IN2,HIGH);
+  <span class="fn">analogWrite</span>(ENA,<span class="num">255</span>); <span class="fn">delay</span>(<span class="num">3000</span>);
+}</code></pre>
+    <div class="code-desc">L298N driver: IN1/IN2 control direction (HIGH/LOW = forward, LOW/HIGH = reverse). ENA controls speed via PWM (0 = stop, 255 = full speed).</div>
+  </div>
+
+  <div class="code-card">
+    <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><span class="code-name">servo_motor.ino</span><span class="code-tag">Servo Motor</span></div>
+    <pre><code>#include &lt;Servo.h&gt;
+Servo myServo;
+
+<span class="kw">void</span> <span class="fn">setup</span>() { myServo.<span class="fn">attach</span>(<span class="num">9</span>); }
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  myServo.<span class="fn">write</span>(<span class="num">0</span>);   <span class="fn">delay</span>(<span class="num">3000</span>);
+  myServo.<span class="fn">write</span>(<span class="num">90</span>);  <span class="fn">delay</span>(<span class="num">3000</span>);
+  myServo.<span class="fn">write</span>(<span class="num">180</span>); <span class="fn">delay</span>(<span class="num">3000</span>);
+}</code></pre>
+    <div class="code-desc">Servo motors rotate to precise angles (0–180°). <code>attach()</code> sets the signal pin; <code>write(angle)</code> moves the servo. Servo library handles PWM timing automatically.</div>
+  </div>
+</div>
+
+<!-- ══════════ EXAM PREP ══════════ -->
+<div class="content" id="ch6" style="border-top: 1px solid var(--border)">
+  <div class="ch-header" style="--cc: #6b7280">
+    <div class="ch-eyebrow">Exam Preparation</div>
+    <h1 class="ch-title">Key Questions &amp; Answers</h1>
+    <p class="ch-intro">Model answers for internal exam questions, previous year papers, and likely exam topics.</p>
+  </div>
+
+  <div id="qa-m1">
+    <h2>Module 1 Questions</h2>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>Define a Cyber-Physical System (CPS) and give one real-world example.</div>
+      <div class="qa-a">
+        <p>A CPS is a system where computational elements interact with physical processes through sensors and actuators, forming a continuous feedback loop between the cyber and physical worlds.</p>
+        <p><strong>Example:</strong> A smart thermostat — it measures room temperature via sensors, processes the data using a controller, and adjusts the heating/cooling system automatically.</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>What is the difference between a Sensor and a Transducer?</div>
+      <div class="qa-a">
+        <p>A <strong>sensor</strong> detects physical parameters (temperature, pressure, light). A <strong>transducer</strong> converts one form of energy into another (e.g., microphone converts sound → electrical).</p>
+        <p><strong>Key rule:</strong> Every sensor is a transducer, but not every transducer is a sensor.</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>Explain the role of the Perception Layer in CPS architecture.</div>
+      <div class="qa-a">
+        <p>The Perception Layer is the lowest layer, responsible for collecting data from the physical environment. Its functions:</p>
+        <ul>
+          <li>Detect physical parameters (temperature, motion, pressure)</li>
+          <li>Convert physical signals into digital data</li>
+          <li>Use sensors to read the physical world and actuators to act on it</li>
+        </ul>
+        <p><strong>Example:</strong> Temperature sensor measuring heat in a smart home system.</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>Difference between Hard Real-Time and Soft Real-Time Systems.</div>
+      <div class="qa-a">
+        <p><strong>Hard real-time:</strong> Missing a deadline causes system failure or catastrophe. Example: Airbag system in a car.</p>
+        <p><strong>Soft real-time:</strong> Missing a deadline reduces performance but the system continues. Example: Video streaming.</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>Compare Embedded Systems, IoT, and CPS.</div>
+      <div class="qa-a">
+        <p><strong>Embedded System:</strong> Standalone, no network, focused on device control. Example: Microwave oven controller.</p>
+        <p><strong>IoT:</strong> Internet-connected devices designed for data exchange. Example: Smart home devices.</p>
+        <p><strong>CPS:</strong> Integrates computing, networking, and physical processes with continuous real-time feedback loops. Example: Autonomous vehicle.</p>
+        <p><em>Summary: Embedded = device control. IoT = connectivity. CPS = real-time physical integration.</em></p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>Compare Cloud Computing vs Edge Computing in IoT.</div>
+      <div class="qa-a">
+        <p><strong>Cloud:</strong> Processing on remote servers. Advantages: large storage, high compute, easy scaling. Disadvantages: higher latency, internet-dependent.</p>
+        <p><strong>Edge:</strong> Processing near the device. Advantages: low latency, reduced bandwidth, better privacy. Disadvantages: limited compute, complex device management.</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>Discuss Device, Network, and Platform Heterogeneity in an Arduino + Raspberry Pi + AWS setup.</div>
+      <div class="qa-a">
+        <p><strong>Device heterogeneity:</strong> Arduino is a microcontroller (no OS), Raspberry Pi is a full Linux computer, AWS is cloud infrastructure. Different architectures and capabilities.</p>
+        <p><strong>Network heterogeneity:</strong> Arduino may use Serial/WiFi; Raspberry Pi uses TCP/IP; protocols include MQTT and HTTP.</p>
+        <p><strong>Platform heterogeneity:</strong> Arduino uses C/C++ in Arduino IDE; Raspberry Pi uses Python on Linux; AWS uses cloud services and databases.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="qa-m2">
+    <h2>Module 2 &amp; 3 Questions</h2>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>What is PWM? How is it used for LED dimming?</div>
+      <div class="qa-a">
+        <p>PWM (Pulse Width Modulation) simulates analog voltage levels by rapidly switching a digital pin ON and OFF. The ratio of ON time to total period is called the duty cycle.</p>
+        <p>For LED dimming: <code>analogWrite(pin, 0–255)</code> where 128 = 50% duty cycle = half brightness. The switching is too fast for the eye to see — you perceive the average brightness. Only works on ~ pins (3, 5, 6, 9, 10, 11 on Uno).</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>Explain UART, I²C, and SPI communication in Arduino.</div>
+      <div class="qa-a">
+        <p><strong>UART:</strong> Serial, 1 bit at a time via TX/RX. Asynchronous (no clock). Used for PC–Arduino comm, GPS.</p>
+        <p><strong>I²C:</strong> 2 wires (SDA + SCL). Synchronous. Multiple devices on one bus. Used for LCD, RTC, OLED.</p>
+        <p><strong>SPI:</strong> 4 wires (MOSI, MISO, SCK, SS). Synchronous, full-duplex, fastest. Used for SD cards, high-speed displays.</p>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-q"><span class="qa-badge">Q</span>What is INPUT_PULLUP and when is it used?</div>
+      <div class="qa-a">
+        <p><code>INPUT_PULLUP</code> configures a pin as input while connecting an internal resistor from the pin to 5V, keeping it HIGH by default. This prevents the pin from floating (reading random noise) when nothing is connected.</p>
+        <p>Used with push buttons: NOT pressed → pin reads HIGH. Pressed (connects to GND) → reads LOW. Logic is inverted. No external resistor needed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="quick-ref">
+    <h2>Quick Reference</h2>
+    <h3>Arduino Functions Cheat Sheet</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Function</th><th>Purpose</th><th>Returns</th></tr>
+      <tr><td><code>pinMode(pin, mode)</code></td><td>Configure pin as INPUT / OUTPUT / INPUT_PULLUP</td><td>void</td></tr>
+      <tr><td><code>digitalWrite(pin, val)</code></td><td>Set digital pin HIGH or LOW</td><td>void</td></tr>
+      <tr><td><code>digitalRead(pin)</code></td><td>Read digital pin value</td><td>HIGH / LOW</td></tr>
+      <tr><td><code>analogRead(pin)</code></td><td>Read analog voltage (10-bit ADC)</td><td>0–1023</td></tr>
+      <tr><td><code>analogWrite(pin, val)</code></td><td>Write PWM value to ~ pin</td><td>void</td></tr>
+      <tr><td><code>delay(ms)</code></td><td>Pause execution (blocking)</td><td>void</td></tr>
+      <tr><td><code>millis()</code></td><td>Time since start, non-blocking</td><td>unsigned long</td></tr>
+      <tr><td><code>Serial.begin(baud)</code></td><td>Initialise serial communication</td><td>void</td></tr>
+      <tr><td><code>Serial.println(x)</code></td><td>Print value + newline to serial</td><td>void</td></tr>
+      <tr><td><code>Serial.available()</code></td><td>Bytes waiting to be read</td><td>int</td></tr>
+      <tr><td><code>pulseIn(pin, HIGH)</code></td><td>Measure duration of HIGH pulse in µs</td><td>long</td></tr>
+    </table></div>
+
+    <h3>CPS Concepts Summary</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Concept</th><th>One-Line Definition</th></tr>
+      <tr><td>CPS</td><td>Computing system integrating physical world with computation via sensors/actuators</td></tr>
+      <tr><td>IoT</td><td>Network of physical things exchanging data over the internet</td></tr>
+      <tr><td>Feedback Loop</td><td>System continuously measures output and adjusts input to reach desired state</td></tr>
+      <tr><td>Hard Real-Time</td><td>Missing deadline = catastrophic failure (airbag, pacemaker)</td></tr>
+      <tr><td>Soft Real-Time</td><td>Missing deadline = degraded performance, system continues</td></tr>
+      <tr><td>Concurrency</td><td>Multiple tasks running simultaneously — RTOS, mutex, semaphores</td></tr>
+      <tr><td>PWM</td><td>Simulate analog output using rapid digital switching; controlled by duty cycle</td></tr>
+      <tr><td>ADC</td><td>Converts analog voltage to digital number; 10-bit on Arduino = 0–1023</td></tr>
+      <tr><td>UART</td><td>Serial communication — 1 bit at a time, asynchronous, TX/RX wires</td></tr>
+      <tr><td>I²C</td><td>2-wire synchronous protocol (SDA + SCL), multiple devices on one bus</td></tr>
+      <tr><td>SPI</td><td>4-wire synchronous, full-duplex, fastest Arduino communication protocol</td></tr>
+      <tr><td>MQTT</td><td>Lightweight publish-subscribe IoT messaging protocol using a broker</td></tr>
+    </table></div>
+
+    <div class="callout tip">
+      <span class="callout-icon">🏆</span>
+      <div>
+        <div class="callout-title">Exam Strategy</div>
+        <div class="callout-body">
+          <strong>2-mark:</strong> definition + 1 example. &nbsp;
+          <strong>4-mark:</strong> 2 comparisons + examples. &nbsp;
+          <strong>6-mark:</strong> definition + 3 components + real-world example. &nbsp;
+          <strong>10-mark:</strong> intro → detailed layers/components → comparison table → case study.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">CS 23-200-0205B &nbsp;·&nbsp; Introduction to Cyber Physical Systems &nbsp;·&nbsp; B.Tech II Semester</div>
+
+</div><!-- /main -->
+
+<script>
+const links = document.querySelectorAll('.sb-link');
+const sections = document.querySelectorAll('[id]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-15% 0px -75% 0px' });
+sections.forEach(s => obs.observe(s));
+links.forEach(l => l.addEventListener('click', () => document.getElementById('sidebar').classList.remove('open')));
+</script>
+
+<div class="divider"></div>
+
+<section id="extra-cps-content">
+  <h2>Additional CPS Concepts</h2>
+
+  <div class="def">
+    <div class="def-label">Embedded Systems</div>
+    <p>An embedded system consists of hardware and software integrated within a mechanical or electrical system designed for a specific purpose.</p>
+  </div>
+
+  <h3>Examples of Cyber Physical Systems</h3>
+  <ul>
+    <li>Medical instruments and intelligent healthcare systems</li>
+    <li>Transportation vehicles and autonomous driving systems</li>
+    <li>Defense systems and robotic equipment</li>
+    <li>Process monitoring and factory automation</li>
+    <li>Smart grids and intelligent infrastructure</li>
+  </ul>
+
+  <h3>Reactive Computation Example</h3>
+  <p>A cruise controller continuously monitors the speed of a vehicle and adjusts the throttle force to maintain the desired cruising speed. The system reacts to changes in terrain, traffic, and driver input in real time.</p>
+
+  <h3>Concurrency in CPS</h3>
+  <ul>
+    <li>Synchronous models execute in lock-step synchronized rounds.</li>
+    <li>Asynchronous models execute independently and exchange messages.</li>
+    <li>Multiple robots or processors may operate concurrently.</li>
+  </ul>
+
+  <h3>Feedback Control</h3>
+  <p>CPS devices use feedback loops where sensors monitor the environment and actuators influence the physical world.</p>
+
+  <div class="callout tip">
+    <span class="callout-icon">⚙</span>
+    <div>
+      <div class="callout-title">Hybrid Control Systems</div>
+      <div class="callout-body">
+        Hybrid systems combine continuous physical processes with discrete computational logic.
+      </div>
+    </div>
+  </div>
+
+  <h2>Applications of CPS</h2>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Domain</th>
+        <th>Applications</th>
+      </tr>
+      <tr>
+        <td>Healthcare</td>
+        <td>Image-guided surgery, intelligent hospitals, prosthetics, exoskeletons</td>
+      </tr>
+      <tr>
+        <td>Transportation</td>
+        <td>Traffic monitoring, vehicle health monitoring, proximity detection</td>
+      </tr>
+      <tr>
+        <td>Smart Grid</td>
+        <td>Smart meters, distributed generation, PMUs, DAUs</td>
+      </tr>
+      <tr>
+        <td>Industry</td>
+        <td>Smart manufacturing, diagnostics, maintenance, logistics automation</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>Characteristics of IoT</h2>
+
+  <ol>
+    <li><strong>Connectivity:</strong> Devices remain connected anytime and anywhere.</li>
+    <li><strong>Intelligence and Identity:</strong> Devices generate useful information and have unique identities.</li>
+    <li><strong>Scalability:</strong> IoT systems must support billions of connected devices.</li>
+    <li><strong>Dynamic and Self-Adapting:</strong> Devices adapt automatically to changing environments.</li>
+    <li><strong>Hybrid Architecture:</strong> Supports products from different manufacturers.</li>
+    <li><strong>Safety and Security:</strong> Protects sensitive user and device data.</li>
+    <li><strong>Self Configuring:</strong> Devices can automatically update and configure themselves.</li>
+    <li><strong>Interoperability:</strong> Different systems communicate using standardized protocols.</li>
+    <li><strong>Embedded Sensors and Actuators:</strong> Devices interact with the environment.</li>
+    <li><strong>Autonomous Operation:</strong> Devices operate with minimal human intervention.</li>
+  </ol>
+
+  <h2>IoT Enabling Technologies</h2>
+
+  <div class="cmp-grid">
+    <div class="cmp-card">
+      <div class="cmp-title">Wireless Sensor Networks</div>
+      <ul>
+        <li>Environmental monitoring</li>
+        <li>Health monitoring</li>
+        <li>Surveillance systems</li>
+      </ul>
+    </div>
+
+    <div class="cmp-card">
+      <div class="cmp-title">Cloud Computing</div>
+      <ul>
+        <li>On-demand resources</li>
+        <li>Scalable infrastructure</li>
+        <li>Pay-per-use services</li>
+      </ul>
+    </div>
+
+    <div class="cmp-card">
+      <div class="cmp-title">Big Data Analytics</div>
+      <ul>
+        <li>Processes large datasets</li>
+        <li>Supports intelligent decisions</li>
+        <li>Extracts useful insights</li>
+      </ul>
+    </div>
+
+    <div class="cmp-card">
+      <div class="cmp-title">Communication Protocols</div>
+      <ul>
+        <li>MQTT</li>
+        <li>HTTP / HTTPS</li>
+        <li>CoAP</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Cloud Computing Characteristics</h2>
+
+  <ul>
+    <li><strong>On Demand:</strong> Resources scale according to traffic.</li>
+    <li><strong>Autonomic:</strong> Minimal human intervention required.</li>
+    <li><strong>Scalable:</strong> Supports elasticity in resource usage.</li>
+    <li><strong>Pay-per-use:</strong> Billing based on actual resource consumption.</li>
+    <li><strong>Ubiquitous:</strong> Accessible anywhere through the internet.</li>
+  </ul>
+
+</section>
+
+</body>
+</html>
